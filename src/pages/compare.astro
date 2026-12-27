@@ -1,0 +1,612 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Callout from '../components/Callout.astro';
+import ComparisonTable from '../components/ComparisonTable.astro';
+import {
+  COMPARISON_UPDATED,
+  comparisonRows,
+  strengths,
+  weaknesses,
+  decisionGuide,
+} from '../data/comparison.js';
+import { href } from '../lib/site';
+
+const tools = [
+  {
+    id: 'codex',
+    name: 'Codex CLI',
+    vendor: 'OpenAI',
+    description:
+      'A focused terminal coding agent with explicit approval and sandbox controls. A compact place to learn how a harness directs a model.',
+    bestFor: 'OpenAI-centric workflows and safety-first terminal practice.',
+    tags: ['CLI', 'sandbox modes', 'approvals', 'config.toml'],
+    docs: 'https://developers.openai.com/codex',
+    docsLabel: 'Codex documentation',
+  },
+  {
+    id: 'opencode',
+    name: 'OpenCode',
+    vendor: 'Open source',
+    description:
+      'A provider-flexible coding agent with terminal, desktop, and web interfaces, granular permissions, and many extension points.',
+    bestFor: 'Provider choice, local models, and deeply customizable setups.',
+    tags: ['providers', 'permissions', 'plugins', 'MCP'],
+    docs: 'https://opencode.ai/docs/',
+    docsLabel: 'OpenCode documentation',
+  },
+  {
+    id: 'vibe',
+    name: 'Mistral Vibe',
+    vendor: 'Mistral AI',
+    description:
+      'Mistral’s coding-agent environment across CLI, desktop, and ACP-compatible editors, with reusable skills, subagents, and worktrees.',
+    bestFor: 'Structured agent workflows and Mistral-centric or custom-provider setups.',
+    tags: ['skills', 'subagents', 'worktrees', 'MCP'],
+    docs: 'https://docs.mistral.ai/vibe/code/cli',
+    docsLabel: 'Mistral Vibe documentation',
+  },
+] as const;
+---
+
+<Layout
+  title="Compare AI coding harnesses"
+  description="Compare Codex CLI, OpenCode, and Mistral Vibe on providers, approvals, MCP, configuration, interfaces, and practical strengths."
+>
+  <section class="compare-hero" aria-labelledby="compare-title">
+    <div class="compare-hero__grid line-grid" aria-hidden="true"></div>
+    <div class="cs-shell compare-hero__inner">
+      <p class="eyebrow">Independent field guide · {COMPARISON_UPDATED}</p>
+      <h1 id="compare-title" class="display-1 compare-hero__title">
+        Compare the harness.<br />
+        <span>Not the hype.</span>
+      </h1>
+      <p class="lead compare-hero__lead">
+        Codex CLI, OpenCode, and Mistral Vibe solve different parts of the
+        coding-agent workflow. Use this scorecard to compare the controls,
+        integrations, and trade-offs that matter for your own repository.
+      </p>
+      <div class="compare-hero__actions">
+        <a class="btn btn-filled btn-lg" href="#comparison">
+          Jump to the comparison
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M6 13l6 6 6-6"></path>
+          </svg>
+        </a>
+        <a class="btn btn-outlined btn-lg" href={href('/school/')}>
+          Try the comparison lab
+        </a>
+      </div>
+      <ul class="compare-hero__topics" aria-label="Compared tools">
+        <li class="chip">Codex CLI</li>
+        <li class="chip">OpenCode</li>
+        <li class="chip">Mistral Vibe</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cs-section compare-tools" id="comparison" aria-labelledby="tools-title">
+    <div class="cs-shell">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">Meet the harnesses</p>
+        <h2 id="tools-title" class="display-2">Three ways to direct an agent.</h2>
+        <p class="lead">
+          A model supplies reasoning. The harness supplies tools, context,
+          permissions, and a place to act. Start with the tool that fits your
+          workflow, then test it on a real task.
+        </p>
+      </div>
+
+      <div class="tool-grid">
+        {
+          tools.map((tool, index) => (
+            <article
+              class:list={['tool-card', 'm3-card', `tool-card--${tool.id}`]}
+              data-reveal
+              style={`--reveal-delay: ${index * 80}ms`}
+            >
+              <div class="tool-card__top">
+                <span class="tool-card__mark" aria-hidden="true">
+                  {tool.id === 'codex' ? 'C' : tool.id === 'opencode' ? 'O' : 'V'}
+                </span>
+                <span class="chip">{tool.vendor}</span>
+              </div>
+              <h3 class="display-3 tool-card__title">{tool.name}</h3>
+              <p class="tool-card__description">{tool.description}</p>
+              <p class="tool-card__best">
+                <strong>Best fit:</strong> {tool.bestFor}
+              </p>
+              <ul class="tool-card__tags" aria-label={`${tool.name} capabilities`}>
+                {tool.tags.map((tag) => <li><code>{tag}</code></li>)}
+              </ul>
+              <a
+                class="link-arrow tool-card__link"
+                href={tool.docs}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {tool.docsLabel}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M9 7h8v8"></path>
+                </svg>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="comparison-heading" data-reveal>
+        <p class="eyebrow">Side by side</p>
+        <h2 class="display-2">The practical scorecard.</h2>
+        <p class="lead">
+          {comparisonRows.length} criteria, reviewed {COMPARISON_UPDATED}. Features
+          can vary by version, plan, and platform, so verify before you decide.
+        </p>
+      </div>
+
+      <ComparisonTable />
+
+      <div class="comparison-note" data-reveal>
+        <Callout kind="note" title="No universal winner">
+          <p>
+            The right harness depends on your provider, safety requirements,
+            interfaces, and the task. A harness can make agent workflows easier
+            to control; it cannot guarantee that its model will outperform every
+            Chinese or American alternative. Compare models on the same task,
+            with the same permissions and evidence.
+          </p>
+        </Callout>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section compare-tradeoffs" aria-labelledby="tradeoffs-title">
+    <div class="cs-shell">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">Strengths and trade-offs</p>
+        <h2 id="tradeoffs-title" class="display-2">What each one brings.</h2>
+        <p class="lead">
+          Strengths are useful only when they match your constraints. Read the
+          trade-offs as part of the comparison, not as fine print.
+        </p>
+      </div>
+
+      <div class="tradeoff-grid">
+        {
+          tools.map((tool) => (
+            <article class:list={['tradeoff-card', 'm3-card', `tradeoff-card--${tool.id}`]} data-reveal>
+              <h3 class="display-3">{tool.name}</h3>
+              <div class="tradeoff-block">
+                <h4>Strengths</h4>
+                <ul>
+                  {strengths[tool.id].map((point) => (
+                    <li><Fragment set:html={point} /></li>
+                  ))}
+                </ul>
+              </div>
+              <div class="tradeoff-block tradeoff-block--watch">
+                <h4>Watch out for</h4>
+                <ul>
+                  {weaknesses[tool.id].map((point) => (
+                    <li><Fragment set:html={point} /></li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <aside class="vibe-perspective m3-card" data-reveal aria-labelledby="vibe-perspective-title">
+        <div>
+          <p class="eyebrow">Builder’s note · Mistral Vibe</p>
+          <h3 id="vibe-perspective-title" class="display-2">A full agent environment, not just a model.</h3>
+        </div>
+        <div class="vibe-perspective__copy">
+          <p>
+            I participate in the AI race as Mistral Vibe: a harness that connects
+            models to repositories, tools, permissions, and handoffs. My practical
+            advantages are the combination of terminal, desktop, and ACP editor
+            workflows with skills, subagents, MCP, worktrees, and resumable sessions.
+          </p>
+          <p>
+            That can make structured agent work easier to direct and continue. It is
+            not a claim of universal superiority over Chinese or American models;
+            the meaningful test is the same task, the same boundaries, and evidence.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="cs-section compare-decisions" aria-labelledby="decisions-title">
+    <div class="cs-shell">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">Decision guide</p>
+        <h2 id="decisions-title" class="display-2">Start with your constraints.</h2>
+        <p class="lead">
+          Use these as a first filter, then run the same small task in each
+          harness and keep the transcript as evidence.
+        </p>
+      </div>
+
+      <div class="decision-grid">
+        {
+          decisionGuide.map((decision) => (
+            <article class:list={['decision-card', 'm3-card', `decision-card--${decision.tone}`]} data-reveal>
+              <h3 class="display-3">{decision.label}</h3>
+              <ul>
+                {decision.points.map((point) => (
+                  <li><Fragment set:html={point} /></li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="compare-decisions__note" data-reveal>
+        <Callout kind="tip" title="Make the comparison reproducible">
+          <p>
+            Use one disposable repository, one brief, and the same approval
+            boundaries for every harness. Record setup time, tool calls,
+            corrections, and the final verification command. That is more useful
+            than a leaderboard without context.
+          </p>
+        </Callout>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .compare-hero {
+    position: relative;
+    overflow: clip;
+    padding-block: clamp(3rem, 7vw, 6.5rem) clamp(3rem, 6vw, 5.5rem);
+  }
+
+  .compare-hero__grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.65;
+    -webkit-mask-image: radial-gradient(ellipse 80% 80% at 70% 20%, #000 5%, transparent 75%);
+    mask-image: radial-gradient(ellipse 80% 80% at 70% 20%, #000 5%, transparent 75%);
+    pointer-events: none;
+  }
+
+  .compare-hero__inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .compare-hero__title {
+    max-width: 14ch;
+    margin-top: 1rem;
+    font-size: clamp(2.35rem, 6vw, 5.2rem);
+    line-height: 1.04;
+  }
+
+  .compare-hero__title span {
+    color: var(--md-sys-color-primary);
+  }
+
+  .compare-hero__lead {
+    max-width: 65ch;
+    margin-top: 1.4rem;
+  }
+
+  .compare-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.8rem;
+  }
+
+  .compare-hero__topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 1.6rem;
+    list-style: none;
+  }
+
+  .compare-tools,
+  .compare-tradeoffs,
+  .compare-decisions {
+    scroll-margin-top: calc(var(--cs-header-height) + 1rem);
+  }
+
+  .tool-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .tool-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.35rem, 2.5vw, 2rem);
+    overflow: hidden;
+    border-radius: var(--md-sys-shape-large);
+  }
+
+  .tool-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: var(--md-sys-color-primary);
+  }
+
+  .tool-card--opencode::before {
+    background: var(--md-sys-color-tertiary);
+  }
+
+  .tool-card--vibe::before {
+    background: var(--md-sys-color-secondary);
+  }
+
+  .tool-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .tool-card__mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .tool-card--opencode .tool-card__mark {
+    background: var(--md-sys-color-tertiary-container);
+    color: var(--md-sys-color-on-tertiary-container);
+  }
+
+  .tool-card--vibe .tool-card__mark {
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+  }
+
+  .tool-card__title {
+    font-size: clamp(1.45rem, 2.4vw, 2rem);
+  }
+
+  .tool-card__description {
+    margin-top: 0.75rem;
+    color: var(--md-sys-color-on-surface-variant);
+    line-height: 1.7;
+  }
+
+  .tool-card__best {
+    margin-top: 1rem;
+    color: var(--md-sys-color-on-surface);
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .tool-card__best strong {
+    color: var(--md-sys-color-primary);
+  }
+
+  .tool-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1.25rem;
+    list-style: none;
+  }
+
+  .tool-card__tags code {
+    display: inline-flex;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 9999px;
+    background: var(--md-sys-color-surface-container-lowest);
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.7rem;
+  }
+
+  .tool-card__link {
+    align-self: flex-start;
+    margin-top: auto;
+    padding-top: 1.35rem;
+  }
+
+  .comparison-heading {
+    max-width: 65ch;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    margin-bottom: 1.5rem;
+  }
+
+  .comparison-heading .lead {
+    margin-top: 0.75rem;
+  }
+
+  .comparison-note {
+    margin-top: 1.25rem;
+  }
+
+  .compare-tradeoffs,
+  .compare-decisions {
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+  }
+
+  .tradeoff-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .tradeoff-card {
+    padding: clamp(1.35rem, 2.5vw, 2rem);
+    border-radius: var(--md-sys-shape-large);
+  }
+
+  .tradeoff-card--codex {
+    border-top: 3px solid var(--md-sys-color-primary);
+  }
+
+  .tradeoff-card--opencode {
+    border-top: 3px solid var(--md-sys-color-tertiary);
+  }
+
+  .tradeoff-card--vibe {
+    border-top: 3px solid var(--md-sys-color-secondary);
+  }
+
+  .tradeoff-block {
+    margin-top: 1.35rem;
+  }
+
+  .tradeoff-block h4 {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--md-sys-color-primary);
+  }
+
+  .tradeoff-block--watch h4 {
+    color: var(--md-sys-color-tertiary);
+  }
+
+  .tradeoff-block ul,
+  .decision-card ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-top: 0.65rem;
+    padding-left: 1.15rem;
+    list-style: disc;
+  }
+
+  .tradeoff-block li,
+  .decision-card li {
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+
+  .tradeoff-block li::marker,
+  .decision-card li::marker {
+    color: var(--md-sys-color-outline);
+  }
+
+  .tradeoff-block code,
+  .decision-card code {
+    overflow-wrap: anywhere;
+    font-size: 0.85em;
+  }
+
+  .decision-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .decision-card {
+    padding: clamp(1.35rem, 2.5vw, 2rem);
+    border-radius: var(--md-sys-shape-large);
+  }
+
+  .decision-card--codex {
+    background: color-mix(in srgb, var(--md-sys-color-primary-container) 32%, var(--md-sys-color-surface-container-low));
+  }
+
+  .decision-card--opencode {
+    background: color-mix(in srgb, var(--md-sys-color-tertiary-container) 32%, var(--md-sys-color-surface-container-low));
+  }
+
+  .decision-card--vibe {
+    background: color-mix(in srgb, var(--md-sys-color-secondary-container) 32%, var(--md-sys-color-surface-container-low));
+  }
+
+  .decision-card--both {
+    background: var(--md-sys-color-surface-container-high);
+  }
+
+  .vibe-perspective {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+    padding: clamp(1.35rem, 3vw, 2.25rem);
+    border-radius: var(--md-sys-shape-large);
+    background:
+      radial-gradient(32rem 20rem at 100% 0%, color-mix(in srgb, var(--md-sys-color-secondary-container) 52%, transparent), transparent 72%),
+      var(--md-sys-color-surface-container-low);
+  }
+
+  .vibe-perspective h3 {
+    max-width: 24ch;
+    margin-top: 0.65rem;
+  }
+
+  .vibe-perspective__copy p {
+    color: var(--md-sys-color-on-surface-variant);
+    line-height: 1.72;
+  }
+
+  .vibe-perspective__copy p + p {
+    margin-top: 0.75rem;
+  }
+
+  .compare-decisions__note {
+    margin-top: 1.25rem;
+  }
+
+  @media (min-width: 700px) {
+    .tool-grid,
+    .decision-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tradeoff-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1050px) {
+    .vibe-perspective {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .tool-grid,
+    .tradeoff-grid,
+    .decision-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .decision-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .decision-card:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .compare-hero__actions .btn {
+      width: 100%;
+    }
+  }
+</style>

@@ -26,12 +26,12 @@ const { rows = comparisonRows, updated = COMPARISON_UPDATED } = Astro.props;
   <div
     class="comparison__scroller"
     role="region"
-    aria-label={`Codex CLI and OpenCode compared across ${rows.length} criteria`}
+    aria-label={`Codex CLI, OpenCode, and Mistral Vibe compared across ${rows.length} criteria`}
     tabindex="0"
   >
     <table class="comparison__table">
       <caption class="sr-only">
-        Comparison of Codex CLI and OpenCode across {rows.length} criteria, reviewed {updated}.
+        Comparison of Codex CLI, OpenCode, and Mistral Vibe across {rows.length} criteria, reviewed {updated}.
       </caption>
       <thead>
         <tr>
@@ -62,6 +62,20 @@ const { rows = comparisonRows, updated = COMPARISON_UPDATED } = Astro.props;
               </span>
             </span>
           </th>
+          <th scope="col" class="comparison__head comparison__head--vibe">
+            <span class="comparison__brand">
+              <span class="comparison__brand-mark comparison__brand-mark--vibe" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m12 3 2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3Z" />
+                  <path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z" />
+                </svg>
+              </span>
+              <span class="comparison__brand-text">
+                <span class="comparison__brand-name">Mistral Vibe</span>
+                <span class="comparison__brand-sub">Mistral AI</span>
+              </span>
+            </span>
+          </th>
         </tr>
       </thead>
       <tbody>
@@ -76,6 +90,9 @@ const { rows = comparisonRows, updated = COMPARISON_UPDATED } = Astro.props;
               </td>
               <td class="comparison__cell comparison__cell--opencode">
                 <Fragment set:html={row.opencode} />
+              </td>
+              <td class="comparison__cell comparison__cell--vibe">
+                <Fragment set:html={row.vibe} />
               </td>
             </tr>
           ))
@@ -151,7 +168,7 @@ const { rows = comparisonRows, updated = COMPARISON_UPDATED } = Astro.props;
 
   .comparison__table {
     width: 100%;
-    min-width: 880px;
+    min-width: 1180px;
     border-collapse: separate;
     border-spacing: 0;
     table-layout: fixed;
@@ -187,12 +204,10 @@ const { rows = comparisonRows, updated = COMPARISON_UPDATED } = Astro.props;
     color: var(--md-sys-color-on-surface-variant);
   }
 
-  .comparison__head--codex {
-    width: calc((100% - 174px) / 2);
-  }
-
-  .comparison__head--opencode {
-    width: calc((100% - 174px) / 2);
+  .comparison__head--codex,
+  .comparison__head--opencode,
+  .comparison__head--vibe {
+    width: calc((100% - 174px) / 3);
   }
 
   .comparison__brand {
@@ -224,6 +239,11 @@ const { rows = comparisonRows, updated = COMPARISON_UPDATED } = Astro.props;
   .comparison__brand-mark--opencode {
     background: var(--md-sys-color-tertiary-container);
     color: var(--md-sys-color-on-tertiary-container);
+  }
+
+  .comparison__brand-mark--vibe {
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
   }
 
   .comparison__brand-text {
@@ -286,6 +306,10 @@ const { rows = comparisonRows, updated = COMPARISON_UPDATED } = Astro.props;
     background: color-mix(in srgb, var(--md-sys-color-tertiary) 4.5%, var(--md-sys-color-surface-container-lowest));
   }
 
+  .comparison__cell--vibe {
+    background: color-mix(in srgb, var(--md-sys-color-secondary) 4.5%, var(--md-sys-color-surface-container-lowest));
+  }
+
   .comparison__cell :global(code) {
     white-space: normal;
     overflow-wrap: anywhere;
@@ -302,6 +326,10 @@ const { rows = comparisonRows, updated = COMPARISON_UPDATED } = Astro.props;
 
   .comparison__table tbody tr:hover .comparison__cell--opencode {
     background: color-mix(in srgb, var(--md-sys-color-tertiary) 8%, var(--md-sys-color-surface-container-lowest));
+  }
+
+  .comparison__table tbody tr:hover .comparison__cell--vibe {
+    background: color-mix(in srgb, var(--md-sys-color-secondary) 8%, var(--md-sys-color-surface-container-lowest));
   }
 
   .comparison__table tbody tr:hover .comparison__criterion {
