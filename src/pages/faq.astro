@@ -1,0 +1,208 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Callout from '../components/Callout.astro';
+import { faqItems } from '../data/faq.js';
+import { href } from '../lib/site';
+
+const pad = (value: number) => String(value).padStart(2, '0');
+---
+
+<Layout
+  title="AI coding agent FAQ"
+  description="Straight answers about Codex CLI, OpenCode, approvals, sandbox safety, DeepSeek, pricing, prerequisites, and choosing a learning path."
+>
+  <PageHero
+    eyebrow="Questions · Straight answers"
+    title="Straight answers."
+    accent="No hot takes."
+    description="Practical answers about choosing a harness, keeping agent sessions safe, using different providers, and knowing where to start."
+  >
+    <div class="page-actions">
+      <a class="btn btn-filled btn-lg" href="#faq-list">
+        Read the FAQ
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14M6 13l6 6 6-6"></path>
+        </svg>
+      </a>
+      <a class="btn btn-outlined btn-lg" href={href('/compare/')}>Compare the harnesses</a>
+    </div>
+    <ul class="page-topics" aria-label="FAQ topics">
+      <li class="chip">{faqItems.length} FAQs</li>
+      <li class="chip">safety</li>
+      <li class="chip">providers</li>
+      <li class="chip">learning path</li>
+    </ul>
+  </PageHero>
+
+  <section class="cs-section faq-section" id="faq-list" aria-labelledby="faq-title">
+    <div class="cs-shell cs-shell--narrow">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">Frequently asked</p>
+        <h2 id="faq-title" class="display-2">The questions people actually ask.</h2>
+        <p class="lead">
+          Open a question to read the answer. Tool details can change, so the
+          answers include the context you need to verify them.
+        </p>
+      </div>
+
+      <div class="faq-list" data-reveal>
+        {
+          faqItems.map((item, index) => (
+            <details class="faq-item m3-card" id={item.id} open={index === 0}>
+              <summary class="faq-item__summary">
+                <span class="faq-item__number" aria-hidden="true">{pad(index + 1)}</span>
+                <span class="faq-item__question">{item.question}</span>
+                <span class="faq-item__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5v14M5 12h14"></path>
+                  </svg>
+                </span>
+              </summary>
+              <div class="faq-item__answer">
+                <Fragment set:html={item.answer} />
+              </div>
+            </details>
+          ))
+        }
+      </div>
+
+      <div class="faq-section__note" data-reveal>
+        <Callout kind="note" title="Want to practice the answer?">
+          <p>
+            The curriculum turns these questions into hands-on labs. Start with
+            installation, then learn how approvals and durable project context
+            keep an agent useful without giving it unchecked access.
+          </p>
+          <p><a href={href('/school/')}>Open the six-module curriculum →</a></p>
+        </Callout>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .faq-section {
+    scroll-margin-top: calc(var(--cs-header-height) + 1rem);
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .faq-item {
+    overflow: hidden;
+    scroll-margin-top: calc(var(--cs-header-height) + 1.5rem);
+  }
+
+  .faq-item__summary {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-height: 76px;
+    padding: 1.1rem 1.25rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq-item__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item__summary:focus-visible {
+    outline: 2px solid var(--md-sys-color-primary);
+    outline-offset: -3px;
+  }
+
+  .faq-item__number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex: none;
+    border-radius: 12px;
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .faq-item__question {
+    flex: 1;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.4;
+  }
+
+  .faq-item__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex: none;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 9999px;
+    color: var(--md-sys-color-primary);
+    transition: transform 0.22s var(--cs-ease);
+  }
+
+  .faq-item__icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .faq-item[open] .faq-item__icon {
+    transform: rotate(45deg);
+  }
+
+  .faq-item__answer {
+    padding: 0 1.25rem 1.35rem 4.15rem;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.95rem;
+    line-height: 1.72;
+  }
+
+  .faq-item__answer :global(p + p) {
+    margin-top: 0.65rem;
+  }
+
+  .faq-item__answer :global(strong) {
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .faq-item__answer :global(code) {
+    overflow-wrap: anywhere;
+  }
+
+  .faq-section__note {
+    margin-top: 1.5rem;
+  }
+
+  @media (max-width: 520px) {
+    .faq-item__summary {
+      gap: 0.65rem;
+      padding-inline: 1rem;
+    }
+
+    .faq-item__number {
+      width: 32px;
+      height: 32px;
+    }
+
+    .faq-item__question {
+      font-size: 0.92rem;
+    }
+
+    .faq-item__answer {
+      padding: 0 1rem 1.2rem;
+    }
+  }
+</style>

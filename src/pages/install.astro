@@ -1,0 +1,100 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import StepList from '../components/StepList.astro';
+import Callout from '../components/Callout.astro';
+import { installSteps } from '../data/install.js';
+import { href } from '../lib/site';
+---
+
+<Layout
+  title="Install Codex CLI on Linux Mint"
+  description="Install Codex CLI on Linux Mint in eight safe checkpoints, from Node.js checks to a read-only first agent session."
+>
+  <PageHero
+    eyebrow="Module 01 · Linux Mint"
+    title="Install Codex CLI."
+    accent="Start safe."
+    description="Go from a bare terminal to a working coding agent in eight checkpoints. Every command has a purpose, and the first session is deliberately read-only."
+  >
+    <div class="page-actions">
+      <a class="btn btn-filled btn-lg" href="#installation-steps">
+        Start the checkpoints
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14M6 13l6 6 6-6"></path>
+        </svg>
+      </a>
+      <a class="btn btn-outlined btn-lg" href={href('/school/')}>Explore the curriculum</a>
+    </div>
+    <ul class="page-topics" aria-label="Installation topics">
+      <li class="chip">8 checkpoints</li>
+      <li class="chip">npm</li>
+      <li class="chip">read-only first</li>
+    </ul>
+  </PageHero>
+
+  <section class="cs-section install-steps" id="installation-steps" aria-labelledby="steps-title">
+    <div class="cs-shell cs-shell--narrow">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">Eight checkpoints</p>
+        <h2 id="steps-title" class="display-2">From terminal to first contact.</h2>
+        <p class="lead">
+          Work through the steps in order. Stop at any checkpoint if a command
+          does not behave as expected; the goal is a safe setup, not speed.
+        </p>
+      </div>
+
+      <div class="install-steps__list" data-reveal>
+        <StepList steps={installSteps} label="Codex CLI installation steps" />
+      </div>
+
+      <div class="install-steps__note" data-reveal>
+        <Callout kind="warning" title="Do not start with full-auto">
+          <p>
+            Full-auto can let a mistaken command or an injected instruction land
+            before you review it. Keep the first session read-only, inspect every
+            proposed action, and use a disposable repository.
+          </p>
+          <p>
+            <a href={href('/school/#module-2')}>Continue to approvals and sandbox →</a>
+          </p>
+        </Callout>
+      </div>
+
+      <p class="install-steps__source" data-reveal>
+        <a
+          class="link-arrow"
+          href="https://developers.openai.com/codex/cli"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Official Codex CLI documentation
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7M9 7h8v8"></path>
+          </svg>
+        </a>
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .install-steps {
+    scroll-margin-top: calc(var(--cs-header-height) + 1rem);
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+  }
+
+  .install-steps__list {
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .install-steps__note,
+  .install-steps__source {
+    margin-top: 1.25rem;
+  }
+
+  .install-steps__source {
+    display: flex;
+    justify-content: flex-start;
+  }
+</style>

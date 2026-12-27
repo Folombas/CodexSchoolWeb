@@ -1,0 +1,201 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Callout from '../components/Callout.astro';
+import { glossaryCategories, glossaryTerms } from '../data/glossary.js';
+import { href } from '../lib/site';
+
+const categoryId = (category: string) =>
+  `category-${category.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+
+const groups = glossaryCategories
+  .filter((category) => category !== 'All')
+  .map((category) => ({
+    category,
+    id: categoryId(category),
+    terms: glossaryTerms.filter((term) => term.category === category),
+  }));
+---
+
+<Layout
+  title="AI coding agent glossary"
+  description="Plain-language definitions for harnesses, approvals, sandboxes, MCP, AGENTS.md, providers, local models, and other AI coding agent concepts."
+>
+  <PageHero
+    eyebrow="Reference · Plain language"
+    title="The agent vocabulary."
+    accent="Without the fog."
+    description="A practical glossary for the words you will meet while installing, directing, and comparing AI coding agents. Definitions are learning aids, not vendor documentation."
+  >
+    <div class="page-actions">
+      <a class="btn btn-filled btn-lg" href="#glossary-list">
+        Browse the glossary
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14M6 13l6 6 6-6"></path>
+        </svg>
+      </a>
+      <a class="btn btn-outlined btn-lg" href={href('/school/')}>Study the curriculum</a>
+    </div>
+    <ul class="page-topics" aria-label="Glossary facts">
+      <li class="chip">{glossaryTerms.length} terms</li>
+      <li class="chip">{groups.length} categories</li>
+      <li class="chip">plain language</li>
+    </ul>
+  </PageHero>
+
+  <section class="cs-section glossary-section" id="glossary-list" aria-labelledby="glossary-title">
+    <div class="cs-shell">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">Reference</p>
+        <h2 id="glossary-title" class="display-2">Start with the mental model.</h2>
+        <p class="lead">
+          The model reasons. The harness acts. These definitions connect the
+          vocabulary to the controls you will actually use.
+        </p>
+      </div>
+
+      <nav class="glossary-nav" aria-label="Glossary categories" data-reveal>
+        <a class="chip chip--primary" href="#glossary-list">All · {glossaryTerms.length}</a>
+        {
+          groups.map((group) => (
+            <a class="chip" href={`#${group.id}`}>
+              {group.category} · {group.terms.length}
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="glossary-groups">
+        {
+          groups.map((group) => (
+            <section class="glossary-group" id={group.id} aria-labelledby={`${group.id}-title`}>
+              <div class="glossary-group__heading" data-reveal>
+                <h3 id={`${group.id}-title`} class="display-3">{group.category}</h3>
+                <span class="chip">{group.terms.length} terms</span>
+              </div>
+              <div class="glossary-grid">
+                {
+                  group.terms.map((term) => (
+                    <article class="glossary-card m3-card" id={term.id} data-reveal>
+                      <div class="glossary-card__top">
+                        <h4>{term.term}</h4>
+                        <span class="chip">{term.category}</span>
+                      </div>
+                      <p class="glossary-card__definition">
+                        <Fragment set:html={term.definition} />
+                      </p>
+                    </article>
+                  ))
+                }
+              </div>
+            </section>
+          ))
+        }
+      </div>
+
+      <div class="glossary-section__note" data-reveal>
+        <Callout kind="note" title="Definitions change with the tools">
+          <p>
+            Tool-specific details reflect the documentation reviewed for this
+            site. Verify current flags, model names, and permissions in official
+            documentation before relying on them.
+          </p>
+          <p><a href={href('/faq/')}>Still have a question? Open the FAQ →</a></p>
+        </Callout>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .glossary-section {
+    scroll-margin-top: calc(var(--cs-header-height) + 1rem);
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+  }
+
+  .glossary-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 2rem;
+  }
+
+  .glossary-nav a {
+    text-decoration: none;
+  }
+
+  .glossary-nav a:hover {
+    border-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-primary);
+  }
+
+  .glossary-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .glossary-group {
+    scroll-margin-top: calc(var(--cs-header-height) + 1.5rem);
+  }
+
+  .glossary-group__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .glossary-card {
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    scroll-margin-top: calc(var(--cs-header-height) + 1.5rem);
+  }
+
+  .glossary-card__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .glossary-card__top h4 {
+    font-size: 1.05rem;
+  }
+
+  .glossary-card__top .chip {
+    min-height: 28px;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.65rem;
+  }
+
+  .glossary-card__definition {
+    margin-top: 0.85rem;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.94rem;
+    line-height: 1.7;
+  }
+
+  .glossary-card__definition :global(code) {
+    overflow-wrap: anywhere;
+  }
+
+  .glossary-section__note {
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 800px) {
+    .glossary-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

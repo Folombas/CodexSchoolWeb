@@ -89,8 +89,6 @@ project-site URL.
 
 ## Known gaps and good next tasks
 
-- Only `src/pages/index.astro` existed before the comparison page was added. `/install/`, `/school/`, `/glossary/`, and `/faq/` still need pages or their navigation links need to be reconciled.
+- All primary navigation routes now have pages: `/install/`, `/compare/`, `/school/`, `/glossary/`, and `/faq/`. Keep navigation and sitemap entries in sync when adding pages.
 - `README.md` still contains the Astro starter template and should be replaced with project-specific documentation.
-- Deployment defaults in `astro.config.mjs` and `src/lib/site.ts` should be reviewed before publishing; the config currently contains an `example.github.io` fallback.
-- The layout references social and sitemap assets that are not present in `public/`; add them or adjust the references.
 - Add automated checks for internal links, accessibility, and content freshness when the project grows.

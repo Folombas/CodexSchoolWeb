@@ -1,0 +1,120 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import ModuleCard from '../components/ModuleCard.astro';
+import Callout from '../components/Callout.astro';
+import { modules } from '../data/modules.js';
+import { href } from '../lib/site';
+
+const pad = (value: number) => String(value).padStart(2, '0');
+---
+
+<Layout
+  title="Six-module AI agent curriculum"
+  description="Learn AI coding harnesses through six practical modules: installation, approvals, AGENTS.md, MCP, real workflows, and harness comparison."
+>
+  <PageHero
+    eyebrow="The CodexSchool curriculum"
+    title="From meat proxy"
+    accent="to AI engineer."
+    description="Six practical modules take you from a clean installation to an evidence-based harness decision. Every module ends with homework and an artifact you keep."
+  >
+    <div class="page-actions">
+      <a class="btn btn-filled btn-lg" href="#curriculum">
+        Open the learning path
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14M6 13l6 6 6-6"></path>
+        </svg>
+      </a>
+      <a class="btn btn-outlined btn-lg" href={href('/install/')}>Install Codex CLI</a>
+    </div>
+    <ul class="page-topics" aria-label="Curriculum topics">
+      <li class="chip">6 modules</li>
+      <li class="chip">labs + homework</li>
+      <li class="chip">AGENTS.md</li>
+      <li class="chip">MCP</li>
+    </ul>
+  </PageHero>
+
+  <section class="cs-section school-curriculum" id="curriculum" aria-labelledby="curriculum-title">
+    <div class="cs-shell">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">The path</p>
+        <h2 id="curriculum-title" class="display-2">Learn by directing a real agent.</h2>
+        <p class="lead">
+          Do not just collect prompts. Install a harness, set boundaries, write
+          durable context, connect a tool, and verify the result.
+        </p>
+      </div>
+
+      <nav class="school-nav" aria-label="Jump to a module" data-reveal>
+        {
+          modules.map((mod) => (
+            <a class="chip" href={`#module-${mod.number}`}>
+              {pad(mod.number)} · {mod.title}
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="school-grid">
+        {
+          modules.map((mod, index) => (
+            <ModuleCard module={mod} delay={Math.min(index, 3) * 70} />
+          ))
+        }
+      </div>
+
+      <div class="school-curriculum__note" data-reveal>
+        <Callout kind="tip" title="Keep evidence from every lab">
+          <p>
+            Save the prompt, the agent’s actions, and the command that proved the
+            result. In Module 6 you will use that evidence to compare harnesses
+            instead of relying on a hot take.
+          </p>
+          <p><a href={href('/compare/')}>Open the comparison scorecard →</a></p>
+        </Callout>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .school-curriculum {
+    scroll-margin-top: calc(var(--cs-header-height) + 1rem);
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+  }
+
+  .school-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 2rem;
+  }
+
+  .school-nav a {
+    text-decoration: none;
+  }
+
+  .school-nav a:hover {
+    border-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-primary);
+  }
+
+  .school-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+
+  .school-curriculum__note {
+    margin-top: 1.5rem;
+  }
+
+  @media (min-width: 900px) {
+    .school-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
