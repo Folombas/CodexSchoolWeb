@@ -8,55 +8,56 @@ import { href } from '../lib/site';
 ---
 
 <Layout
-  title="Install Codex CLI on Linux Mint"
-  description="Install Codex CLI on Linux Mint in eight safe checkpoints, from Node.js checks to a read-only first agent session."
+  title="Установка Codex CLI в Linux Mint"
+  description="Установите Codex CLI в Linux Mint за восемь безопасных шагов — от проверки Node.js до первой сессии агента только для чтения."
 >
   <PageHero
-    eyebrow="Module 01 · Linux Mint"
-    title="Install Codex CLI."
-    accent="Start safe."
-    description="Go from a bare terminal to a working coding agent in eight checkpoints. Every command has a purpose, and the first session is deliberately read-only."
+    eyebrow="Модуль 01 · Linux Mint"
+    title="Установите Codex CLI."
+    accent="Начните безопасно."
+    description="Пройдите путь от пустого терминала до рабочего кодирующего агента за восемь контрольных точек. У каждой команды есть цель, а первая сессия намеренно только для чтения."
   >
     <div class="page-actions">
       <a class="btn btn-filled btn-lg" href="#installation-steps">
-        Start the checkpoints
+        Начать контрольные точки
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 5v14M6 13l6 6 6-6"></path>
         </svg>
       </a>
-      <a class="btn btn-outlined btn-lg" href={href('/school/')}>Explore the curriculum</a>
+      <a class="btn btn-outlined btn-lg" href={href('/school/')}>Открыть программу обучения</a>
     </div>
-    <ul class="page-topics" aria-label="Installation topics">
-      <li class="chip">8 checkpoints</li>
+    <ul class="page-topics" aria-label="Темы установки">
+      <li class="chip">8 контрольных точек</li>
       <li class="chip">npm</li>
-      <li class="chip">read-only first</li>
+      <li class="chip">сначала только чтение</li>
     </ul>
   </PageHero>
 
   <section class="cs-section install-steps" id="installation-steps" aria-labelledby="steps-title">
     <div class="cs-shell cs-shell--narrow">
       <div class="section-heading" data-reveal>
-        <p class="eyebrow">Eight checkpoints</p>
-        <h2 id="steps-title" class="display-2">From terminal to first contact.</h2>
+        <p class="eyebrow">Восемь контрольных точек</p>
+        <h2 id="steps-title" class="display-2">От терминала до первого знакомства.</h2>
         <p class="lead">
-          Work through the steps in order. Stop at any checkpoint if a command
-          does not behave as expected; the goal is a safe setup, not speed.
+          Выполняйте шаги по порядку. Остановитесь на любой контрольной точке,
+          если команда ведёт себя неожиданно; цель — безопасная настройка, а не скорость.
         </p>
       </div>
 
       <div class="install-steps__list" data-reveal>
-        <StepList steps={installSteps} label="Codex CLI installation steps" />
+        <StepList steps={installSteps} label="Шаги установки Codex CLI" />
       </div>
 
       <div class="install-steps__note" data-reveal>
-        <Callout kind="warning" title="Do not start with full-auto">
+        <Callout kind="warning" title="Не начинайте с полного авто-режима">
           <p>
-            Full-auto can let a mistaken command or an injected instruction land
-            before you review it. Keep the first session read-only, inspect every
-            proposed action, and use a disposable repository.
+            Полный авто-режим может позволить ошибочной команде или внедрённой
+            инструкции выполниться до вашей проверки. Оставьте первую сессию
+            только для чтения, просматривайте каждое предлагаемое действие
+            и используйте одноразовый репозиторий.
           </p>
           <p>
-            <a href={href('/school/#module-2')}>Continue to approvals and sandbox →</a>
+            <a href={href('/school/#module-2')}>Продолжить к подтверждениям и песочнице →</a>
           </p>
         </Callout>
       </div>
@@ -68,7 +69,7 @@ import { href } from '../lib/site';
           target="_blank"
           rel="noopener noreferrer"
         >
-          Official Codex CLI documentation
+          Официальная документация Codex CLI
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M7 17 17 7M9 7h8v8"></path>
           </svg>

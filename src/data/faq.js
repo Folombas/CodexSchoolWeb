@@ -1,50 +1,50 @@
 /**
- * Frequently asked questions. Answers may contain trusted static HTML
- * (inline code, emphasis) and are rendered inside the accordion.
+ * Часто задаваемые вопросы. Ответы могут содержать доверенный статический HTML
+ * (встроенный код и выделение) выводятся внутри аккордеона.
  */
 
 export const faqItems = [
   {
     id: 'deepseek-in-codex',
-    question: 'Can Codex CLI use DeepSeek V4.1 Flash?',
-    answer: `<p>Not out of the box. Codex CLI is built around OpenAI's models and account, and DeepSeek V4.1 Flash is not one of its built-in choices as of writing.</p>
-      <p>You can only try it through an <strong>OpenAI-compatible endpoint</strong> — for example, a gateway that exposes DeepSeek in an API shape Codex accepts. That route depends on the endpoint supporting the features Codex needs, especially tool calling, and it is not guaranteed. If native DeepSeek support matters to you, OpenCode's custom-provider setup is the more direct path.</p>`,
+    question: 'Можно ли использовать DeepSeek V4.1 Flash в Codex CLI?',
+    answer: `<p>Из коробки — нет. Codex CLI ориентирован на модели и аккаунт OpenAI, а DeepSeek V4.1 Flash не входит в его встроенный список на момент написания.</p>
+      <p>Попробовать её можно только через <strong>OpenAI-совместимый API-шлюз</strong> — например, шлюз, который предоставляет DeepSeek в формате API, принимаемом Codex. Этот маршрут зависит от того, поддерживает ли шлюз необходимые Codex возможности, особенно вызовы инструментов, и не гарантирован. Если нативная поддержка DeepSeek важна, более прямой путь — пользовательский провайдер в OpenCode.</p>`,
   },
   {
     id: 'codex-vs-opencode',
-    question: 'Why is Codex better than OpenCode?',
-    answer: `<p>It is not universally better — the right harness depends on your constraints.</p>
-      <p><strong>Codex CLI</strong> is the stronger fit when you already live in OpenAI's ecosystem, want a focused setup built around <code>config.toml</code> and <code>AGENTS.md</code>, and value having a dedicated approval policy plus sandbox modes close at hand.</p>
-      <p><strong>OpenCode</strong> is the stronger fit when you want provider flexibility, local models, and deep customization through permission rules, plugins, and custom agents. CodexSchool starts with Codex because it is a compact place to learn the safety model; Module 6 has you test both rather than take that claim on faith.</p>`,
+    question: 'Почему Codex лучше OpenCode?',
+    answer: `<p>Универсально лучше нет — правильная обвязка зависит от ваших ограничений.</p>
+      <p><strong>Codex CLI</strong> лучше подходит, если вы уже работаете в экосистеме OpenAI, хотите сосредоточенную настройку на <code>config.toml</code> и <code>AGENTS.md</code> и цените отдельную политику подтверждений вместе с режимами песочницы.</p>
+      <p><strong>OpenCode</strong> лучше подходит, если нужны свобода провайдеров, локальные модели и глубокая настройка через правила разрешений, плагины и пользовательских агентов. HarnessSchool начинает с Codex, потому что это компактное место для изучения модели безопасности; в шестом модуле вы проверите оба варианта, а не поверите утверждению на слово.</p>`,
   },
   {
     id: 'full-auto-safety',
-    question: 'Is full-auto safe?',
-    answer: `<p>Not by default. Full-auto means the agent can keep acting with few or no approval prompts, so a mistaken command, an unexpected file edit, or a prompt-injected instruction can land before you review it.</p>
-      <p>Treat it as a deliberate trade-off: work on a disposable branch or in a sandboxed workspace, keep secrets out of reach, commit often, inspect diffs, and never point it at production or live credentials. While learning, stay with conservative approvals and read every action.</p>`,
+    question: 'Безопасен ли полный авто-режим?',
+    answer: `<p>По умолчанию — нет. Полный авто-режим означает, что агент может продолжать действия с малым числом подтверждений или без них, поэтому ошибочная команда, неожиданная правка файла или внедрённая инструкция могут выполниться до вашей проверки.</p>
+      <p>Воспринимайте это как осознанный компромисс: работайте в одноразовой ветке или песочнице, держите секреты вне досягаемости, регулярно делайте коммиты, просматривайте изменения и никогда не направляйте агента на рабочие системы или рабочие учётные данные. Во время обучения оставайтесь с консервативными подтверждениями и читайте каждое действие.</p>`,
   },
   {
     id: 'codex-free',
-    question: 'Is Codex CLI free?',
-    answer: `<p>The Codex CLI source is open source under Apache-2.0, but using it still needs a model. Signing in with ChatGPT uses your plan's included access; an API key is billed by usage.</p>
-      <p>Plan names, limits, and prices change, so check OpenAI's current pricing before relying on a number. OpenCode is also free to install, with model usage paid to whichever provider you connect.</p>`,
+    question: 'Бесплатен ли Codex CLI?',
+    answer: `<p>Исходный код Codex CLI открыт под Apache-2.0, но для работы всё равно нужна модель. Вход с ChatGPT использует включённый в ваш тариф доступ; API-ключ оплачивается по факту использования.</p>
+      <p>Названия тарифов, лимиты и цены меняются, поэтому проверяйте актуальные цены OpenAI, прежде чем опираться на конкретную сумму. OpenCode тоже бесплатен для установки, а использование модели оплачивается выбранному провайдеру.</p>`,
   },
   {
     id: 'prerequisites',
-    question: 'Do I need to be a senior developer to start?',
-    answer: `<p>No, but you should be comfortable with a terminal, Git basics, and reading code well enough to review changes. CodexSchool starts at installation and builds up to approvals, <code>AGENTS.md</code>, MCP, and end-to-end scenarios.</p>
-      <p>The goal is not to stop reading code. It is to become the engineer who sets context, chooses permissions, and verifies results.</p>`,
+    question: 'Нужно ли быть опытным разработчиком, чтобы начать?',
+    answer: `<p>Нет, но нужно чувствовать себя уверенно в терминале, понимать основы Git и уметь читать код достаточно, чтобы просматривать изменения. HarnessSchool начинается с установки и далее рассматривает подтверждения, <code>AGENTS.md</code>, MCP и сквозные сценарии.</p>
+      <p>Цель — не перестать читать код. Цель — стать инженером, который задаёт контекст, выбирает разрешения и проверяет результаты.</p>`,
   },
   {
     id: 'both-harnesses',
-    question: 'Can I use Codex CLI and OpenCode side by side?',
-    answer: `<p>Yes. Both work in a project directory and both read <code>AGENTS.md</code>, so the same repository can serve as a fair test bed. Keep each tool's configuration separate — <code>~/.codex/config.toml</code> for Codex CLI and <code>opencode.json(c)</code> for OpenCode.</p>
-      <p>Use a disposable branch and give both harnesses the same task brief. That is exactly the lab in Module 6.</p>`,
+    question: 'Можно ли использовать Codex CLI и OpenCode одновременно?',
+    answer: `<p>Да. Обе обвязки работают в каталоге проекта и читают <code>AGENTS.md</code>, поэтому один репозиторий может служить честной тестовой площадкой. Держите конфигурации отдельно — <code>~/.codex/config.toml</code> для Codex CLI и <code>opencode.json(c)</code> для OpenCode.</p>
+      <p>Используйте одноразовую ветку и дайте обоим обвязкам одинаковый бриф задачи. Это именно лабораторная работа шестого модуля.</p>`,
   },
   {
     id: 'where-to-start',
-    question: 'Which CodexSchool module should I start with?',
-    answer: `<p>Start with Module 1 on the School page even if you have used an AI coding agent before: it sets up the vocabulary and a clean test repository used by later labs.</p>
-      <p>If you already have Codex CLI installed, skim Module 1, then spend your time on Module 2 (approvals and sandbox) and Module 3 (<code>AGENTS.md</code>). Safety and context give you more leverage than collecting clever prompts.</p>`,
+    question: 'С какого модуля HarnessSchool мне начать?',
+    answer: `<p>Начните с первого модуля на странице «Школа», даже если ранее использовали ИИ-агента для программирования: он задаёт словарь и чистый тестовый репозиторий для следующих лабораторных работ.</p>
+      <p>Если Codex CLI уже установлен, быстро просмотрите первый модуль, затем уделите время второму (подтверждения и песочница) и третьему (<code>AGENTS.md</code>). Безопасность и контекст дают больше пользы, чем коллекция хитрых промптов.</p>`,
   },
 ];

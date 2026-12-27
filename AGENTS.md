@@ -1,8 +1,8 @@
-# CodexSchoolWeb — agent guide
+# HarnessSchool — агентский гайд
 
 ## Project purpose
 
-CodexSchool is an independent, static educational website about AI coding harnesses. The public comparison now covers **Codex CLI**, **OpenCode**, and **Mistral Vibe**. The site teaches practitioners to evaluate tools with evidence rather than brand loyalty or unsupported superiority claims.
+HarnessSchool — независимый статический учебный сайт об обвязках для ИИ-агентов для программирования. Публичное сравнение охватывает **Codex CLI**, **OpenCode** и **Mistral Vibe**. Сайт учит оценивать инструменты по доказательствам, а не по брендовой лояльности или неподтверждённым заявлениям о превосходстве.
 
 The site is not affiliated with OpenAI, OpenCode, or Mistral. Tool capabilities, model names, prices, and compatibility change quickly; verify them against official documentation before publishing.
 
@@ -44,7 +44,7 @@ Important conventions:
 - Use `href()` from `src/lib/site.ts` for internal links so `BASE_PATH` deployments keep working.
 - Data fields containing inline HTML are trusted static content and are rendered with `Fragment set:html`. Do not insert user-generated HTML.
 - Preserve responsive layouts, keyboard access, semantic headings, and reduced-motion behavior.
-- The public UI is English. Respond to the maintainer in their language unless they ask otherwise.
+- Публичный интерфейс сайта — русский. Отвечайте владельцу на его языке, если он не просит иное.
 - Update `COMPARISON_UPDATED` when comparison facts are re-reviewed.
 
 ## Comparison content rules
@@ -94,5 +94,4 @@ project-site URL.
 ## Known gaps and good next tasks
 
 - All primary navigation routes now have pages: `/install/`, `/compare/`, `/school/`, `/glossary/`, and `/faq/`. Keep navigation and sitemap entries in sync when adding pages.
-- `README.md` still contains the Astro starter template and should be replaced with project-specific documentation.
 - Add automated checks for internal links, accessibility, and content freshness when the project grows.

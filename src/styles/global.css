@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   CodexSchool — Material Design 3 design tokens
+   HarnessSchool — токены Material Design 3
    Semantic color roles are exposed as --md-sys-color-* on <html> and mapped
    into Tailwind's theme so utilities such as bg-surface / text-primary work.
    ========================================================================== */
@@ -809,13 +809,9 @@ ol {
    ========================================================================== */
 
 html.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(20px);
-  transition:
-    opacity 0.65s var(--cs-ease),
-    transform 0.65s var(--cs-ease);
-  transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
+  /* Never hide content behind a JavaScript-dependent reveal state. */
+  opacity: 1;
+  transform: none;
 }
 
 html.js [data-reveal].is-visible {

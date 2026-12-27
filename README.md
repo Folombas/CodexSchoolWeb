@@ -1,43 +1,50 @@
-# Astro Starter Kit: Minimal
+# HarnessSchool
+
+Независимый учебный сайт об обвязках для ИИ-агентов для программирования. Проект помогает сравнивать Codex CLI, OpenCode и Mistral Vibe, изучать подтверждения, песочницу, `AGENTS.md`, MCP и безопасные рабочие сценарии.
+
+Публичный сайт: https://folombas.github.io/CodexSchoolWeb/
+
+## Стек
+
+- Astro 7 — статическая генерация;
+- Vue — компоненты интерфейса;
+- Tailwind CSS 4 через Vite;
+- Material Design 3 — токены и глобальные стили.
+
+## Команды
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev       # локальный сервер разработки
+npm run build     # production-сборка в dist/
+npm run preview   # Preview production-сборки
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Минимальная проверка изменений — `npm run build`. Перед публикацией также проверяйте внутренние ссылки, якоря и доступность страниц.
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## Структура
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+├── components/       # общие Astro/Vue компоненты
+├── data/             # сравнение, программа, словарь, FAQ и установка
+├── layouts/          # общий HTML-каркас и метаданные
+├── lib/site.ts       # константы, навигация и URL с base path
+├── pages/            # file-based маршруты
+└── styles/           # глобальные токены и стили
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Публикация
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+GitHub Pages использует GitHub Actions. При push в `main` workflow `.github/workflows/deploy.yml` собирает сайт и публикует artifact `dist`.
 
-Any static assets, like images, can be placed in the `public/` directory.
+Для текущего project-site URL используются:
 
-## 🧞 Commands
+- `site`: `https://folombas.github.io`;
+- `base`: `/CodexSchoolWeb`.
 
-All commands are run from the root of the project, from a terminal:
+Техническое имя GitHub-репозитория и base path сохранены для совместимости с уже опубликованной ссылкой. Видимый бренд проекта — **HarnessSchool**.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Журнал разработки
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Перед завершением сессии обновляйте `DEVELOPMENT_LOG.md`: записывайте выполненные изменения, результаты проверок, deployment и следующую задачу для других ИИ-агентов.

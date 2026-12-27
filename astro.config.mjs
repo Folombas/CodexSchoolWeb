@@ -1,6 +1,5 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import vue from '@astrojs/vue';
 import tailwindcss from '@tailwindcss/vite';
 
 // GitHub Pages project sites are served from a subpath (for example
@@ -14,7 +13,6 @@ export default defineConfig({
   site,
   base,
   output: 'static',
-  integrations: [vue()],
   vite: {
     plugins: [tailwindcss()],
   },

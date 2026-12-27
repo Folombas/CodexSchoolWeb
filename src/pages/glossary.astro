@@ -5,11 +5,18 @@ import Callout from '../components/Callout.astro';
 import { glossaryCategories, glossaryTerms } from '../data/glossary.js';
 import { href } from '../lib/site';
 
-const categoryId = (category: string) =>
-  `category-${category.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+const categorySlugs: Record<string, string> = {
+  'Основы': 'osnovy',
+  'Обвязки': 'obvyazki',
+  'Безопасность и управление': 'bezopasnost',
+  'Контекст и конфигурация': 'context',
+  'Модели и провайдеры': 'modeli',
+};
+
+const categoryId = (category: string) => `category-${categorySlugs[category] ?? 'other'}`;
 
 const groups = glossaryCategories
-  .filter((category) => category !== 'All')
+  .filter((category) => category !== 'Все')
   .map((category) => ({
     category,
     id: categoryId(category),
@@ -18,44 +25,44 @@ const groups = glossaryCategories
 ---
 
 <Layout
-  title="AI coding agent glossary"
-  description="Plain-language definitions for harnesses, approvals, sandboxes, MCP, AGENTS.md, providers, local models, and other AI coding agent concepts."
+  title="Словарь ИИ-агентов для программирования"
+  description="Понятные определения обвязок, подтверждений, песочниц, MCP, AGENTS.md, провайдеров, локальных моделей и других понятий ИИ-агентов."
 >
   <PageHero
-    eyebrow="Reference · Plain language"
-    title="The agent vocabulary."
-    accent="Without the fog."
-    description="A practical glossary for the words you will meet while installing, directing, and comparing AI coding agents. Definitions are learning aids, not vendor documentation."
+    eyebrow="Справочник · Простые объяснения"
+    title="Словарь агента."
+    accent="Без тумана."
+    description="Практический словарь терминов, которые встретятся при установке, направлении и сравнении ИИ-агентов. Определения — учебные пояснения, а не документация поставщиков."
   >
     <div class="page-actions">
       <a class="btn btn-filled btn-lg" href="#glossary-list">
-        Browse the glossary
+        Открыть словарь
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 5v14M6 13l6 6 6-6"></path>
         </svg>
       </a>
-      <a class="btn btn-outlined btn-lg" href={href('/school/')}>Study the curriculum</a>
+      <a class="btn btn-outlined btn-lg" href={href('/school/')}>Изучить программу</a>
     </div>
-    <ul class="page-topics" aria-label="Glossary facts">
-      <li class="chip">{glossaryTerms.length} terms</li>
-      <li class="chip">{groups.length} categories</li>
-      <li class="chip">plain language</li>
+    <ul class="page-topics" aria-label="Сведения о словаре">
+      <li class="chip">{glossaryTerms.length} терминов</li>
+      <li class="chip">{groups.length} категорий</li>
+      <li class="chip">простые объяснения</li>
     </ul>
   </PageHero>
 
   <section class="cs-section glossary-section" id="glossary-list" aria-labelledby="glossary-title">
     <div class="cs-shell">
       <div class="section-heading" data-reveal>
-        <p class="eyebrow">Reference</p>
-        <h2 id="glossary-title" class="display-2">Start with the mental model.</h2>
+        <p class="eyebrow">Справочник</p>
+        <h2 id="glossary-title" class="display-2">Начните с ментальной модели.</h2>
         <p class="lead">
-          The model reasons. The harness acts. These definitions connect the
-          vocabulary to the controls you will actually use.
+          Модель рассуждает. Обвязка действует. Эти определения связывают
+          термины с элементами управления, которые вы будете использовать.
         </p>
       </div>
 
-      <nav class="glossary-nav" aria-label="Glossary categories" data-reveal>
-        <a class="chip chip--primary" href="#glossary-list">All · {glossaryTerms.length}</a>
+      <nav class="glossary-nav" aria-label="Категории словаря" data-reveal>
+        <a class="chip chip--primary" href="#glossary-list">Все · {glossaryTerms.length}</a>
         {
           groups.map((group) => (
             <a class="chip" href={`#${group.id}`}>
@@ -71,7 +78,7 @@ const groups = glossaryCategories
             <section class="glossary-group" id={group.id} aria-labelledby={`${group.id}-title`}>
               <div class="glossary-group__heading" data-reveal>
                 <h3 id={`${group.id}-title`} class="display-3">{group.category}</h3>
-                <span class="chip">{group.terms.length} terms</span>
+                <span class="chip">{group.terms.length} терминов</span>
               </div>
               <div class="glossary-grid">
                 {
@@ -94,13 +101,13 @@ const groups = glossaryCategories
       </div>
 
       <div class="glossary-section__note" data-reveal>
-        <Callout kind="note" title="Definitions change with the tools">
+        <Callout kind="note" title="Определения меняются вместе с инструментами">
           <p>
-            Tool-specific details reflect the documentation reviewed for this
-            site. Verify current flags, model names, and permissions in official
-            documentation before relying on them.
+            Сведения об инструментах отражают документацию, проверенную для
+            этого сайта. Проверяйте актуальные флаги, названия моделей и
+            разрешения в официальной документации перед использованием.
           </p>
-          <p><a href={href('/faq/')}>Still have a question? Open the FAQ →</a></p>
+          <p><a href={href('/faq/')}>Остались вопросы? Откройте вопросы и ответы →</a></p>
         </Callout>
       </div>
     </div>

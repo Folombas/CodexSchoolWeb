@@ -16,7 +16,7 @@ interface Props {
   label?: string;
 }
 
-const { steps, label = 'Step-by-step instructions' } = Astro.props;
+const { steps, label = 'Пошаговые инструкции' } = Astro.props;
 ---
 
 <ol class="steps" aria-label={label}>
@@ -37,7 +37,7 @@ const { steps, label = 'Step-by-step instructions' } = Astro.props;
             </span>
             <div class="step__heading">
               <p class="step__kicker">
-                Step {stepNumber}
+                Шаг {stepNumber}
                 {step.kicker ? <span class="step__kicker-sep">/</span> : null}
                 {step.kicker ? <span>{step.kicker}</span> : null}
               </p>
@@ -58,14 +58,14 @@ const { steps, label = 'Step-by-step instructions' } = Astro.props;
                     <i />
                     <i />
                   </span>
-                  {step.commandLabel ?? 'Terminal'}
+                  {step.commandLabel ?? 'Терминал'}
                 </span>
                 <button
                   type="button"
                   class="copy-btn"
                   data-copy
                   data-copy-target={commandId}
-                  title="Copy to clipboard"
+                  title="Копировать в буфер обмена"
                 >
                   <svg
                     class="copy-btn__icon copy-btn__icon--copy"
@@ -93,7 +93,7 @@ const { steps, label = 'Step-by-step instructions' } = Astro.props;
                     <path d="m4.5 12.5 5 5 10-11" />
                   </svg>
                   <span class="copy-btn__label" data-copy-label aria-live="polite">
-                    Copy
+                    Копировать
                   </span>
                 </button>
               </div>
@@ -118,7 +118,7 @@ const { steps, label = 'Step-by-step instructions' } = Astro.props;
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.5 1.1 2.4V17h5v-.8c0-.9.4-1.8 1.1-2.4A6 6 0 0 0 12 3Z" />
               </svg>
-              <span><strong>Tip:</strong> {step.tip}</span>
+              <span><strong>Совет:</strong> {step.tip}</span>
             </p>
           ) : null}
         </li>
@@ -168,12 +168,12 @@ const { steps, label = 'Step-by-step instructions' } = Astro.props;
 
       const ok = await copyText(text);
       const label = button.querySelector<HTMLElement>('[data-copy-label]');
-      if (label) label.textContent = ok ? 'Copied' : 'Press Ctrl+C';
+      if (label) label.textContent = ok ? 'Скопировано' : 'Нажмите Ctrl+C';
       button.classList.toggle('is-copied', ok);
 
       window.clearTimeout(resetTimer);
       resetTimer = window.setTimeout(() => {
-        if (label) label.textContent = 'Copy';
+        if (label) label.textContent = 'Копировать';
         button.classList.remove('is-copied');
       }, 1800);
     });

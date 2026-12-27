@@ -1,234 +1,234 @@
 /**
- * Codex CLI, OpenCode, and Mistral Vibe — comparison content.
+ * Сравнение Codex CLI, OpenCode и Mistral Vibe.
  *
- * Claims reflect official documentation reviewed as of December 2026. These
- * projects ship quickly, so pages render an "as of writing" caveat and this
- * file is the single place to update when facts change.
+ * Утверждения проверены по официальной документации на декабрь 2026 года.
+ * Проекты быстро развиваются, поэтому страницы показывают оговорку «на момент
+ * написания», а этот файл является единым местом обновления фактов.
  */
 
-export const COMPARISON_UPDATED = 'December 2026';
+export const COMPARISON_UPDATED = 'Декабрь 2026';
 
 export const comparisonRows = [
   {
     id: 'type',
-    criterion: 'Type',
+    criterion: 'Тип',
     codex:
-      'Terminal coding agent from OpenAI. CodexSchool focuses on the CLI; OpenAI also ships IDE and desktop variants.',
+      'Терминальный кодирующий агент от OpenAI. HarnessSchool сосредоточен на CLI; OpenAI также предлагает варианты для IDE и десктопа.',
     opencode:
-      'Open source coding agent available as a terminal interface, desktop app, and web app.',
+      'Открытая обвязка для программирования с терминальным, десктопным и веб-интерфейсом.',
     vibe:
-      'Mistral coding agent with a terminal CLI, desktop workflows, and ACP support for compatible editors.',
+      'Кодирующий агент Mistral с терминальным CLI, десктопными сценариями и поддержкой ACP в совместимых редакторах.',
   },
   {
     id: 'license',
-    criterion: 'License',
-    codex: 'Apache-2.0 for the openai/codex repository, as of writing.',
-    opencode: 'MIT for the OpenCode repository, as of writing.',
-    vibe: 'Apache-2.0 for the mistralai/mistral-vibe repository, as of writing.',
+    criterion: 'Лицензия',
+    codex: 'Apache-2.0 для репозитория openai/codex на момент написания.',
+    opencode: 'MIT для репозитория OpenCode на момент написания.',
+    vibe: 'Apache-2.0 для репозитория mistralai/mistral-vibe на момент написания.',
   },
   {
     id: 'models',
-    criterion: 'Models',
+    criterion: 'Модели',
     codex:
-      'OpenAI-first: choose from models available to your ChatGPT plan or API key. Non-OpenAI models need a compatible provider setup.',
+      'Сначала OpenAI: выбирайте модели, доступные по вашему тарифу ChatGPT или API-ключу. Для моделей других поставщиков нужна совместимая настройка провайдера.',
     opencode:
-      'Provider catalog via models.dev: connect many hosted providers, or add custom and local models.',
+      'Каталог провайдеров через models.dev: подключайте облачных провайдеров или добавляйте собственные и локальные модели.',
     vibe:
-      'Mistral models through Mistral account sign-in or API keys; custom and third-party providers can be configured.',
+      'Модели Mistral через вход в аккаунт Mistral или API-ключи; собственные и сторонние провайдеры можно настроить.',
   },
   {
     id: 'providers',
-    criterion: 'Providers',
+    criterion: 'Провайдеры',
     codex:
-      'OpenAI account or API key is the default path; custom model providers can be configured. DeepSeek V4.1 Flash is not built in.',
+      'Аккаунт OpenAI или API-ключ — путь по умолчанию; собственных провайдеров моделей можно настроить. DeepSeek V4.1 Flash не встроен.',
     opencode:
-      'Built-in connections for many providers, plus custom OpenAI-compatible providers and local runtimes.',
+      'Встроенные подключения к множеству провайдеров, а также собственные OpenAI-совместимые провайдеры и локальные среды выполнения.',
     vibe:
-      'Mistral-first defaults with configuration for custom OpenAI-compatible and local endpoints; exact provider support depends on version.',
+      'Настройки сначала для Mistral с возможностью добавить собственные OpenAI-совместимые и локальные API-шлюзы; точная поддержка провайдера зависит от версии.',
   },
   {
     id: 'config',
-    criterion: 'Configuration',
+    criterion: 'Конфигурация',
     codex:
-      '<code>config.toml</code> for defaults; slash commands such as <code>/model</code> and <code>/approvals</code> for in-session changes; <code>AGENTS.md</code> for project guidance.',
+      '<code>config.toml</code> для значений по умолчанию; слэш-команды вроде <code>/model</code> и <code>/approvals</code> для изменений во время сессии; <code>AGENTS.md</code> для указаний проекта.',
     opencode:
-      '<code>opencode.json(c)</code> for global and project settings; custom agents, commands, skills, plugins, and <code>AGENTS.md</code>.',
+      '<code>opencode.json(c)</code> для глобальных и проектных настроек; пользовательские агенты, команды, навыки, плагины и <code>AGENTS.md</code>.',
     vibe:
-      '<code>~/.vibe/config.toml</code>, project <code>.vibe/</code> settings, <code>AGENTS.md</code>, skills, and plugins.',
+      '<code>~/.vibe/config.toml</code>, проектные настройки <code>.vibe/</code>, <code>AGENTS.md</code>, навыки и плагины.',
   },
   {
     id: 'sandbox',
-    criterion: 'Sandbox',
+    criterion: 'Песочница',
     codex:
-      'Built-in sandbox modes — <code>read-only</code>, <code>workspace-write</code>, and <code>danger-full-access</code> — bound what commands may touch. Pair them with approvals.',
+      'Встроенные режимы песочницы — <code>read-only</code>, <code>workspace-write</code> и <code>danger-full-access</code> — ограничивают, чего могут касаться команды. Используйте их вместе с подтверждениями.',
     opencode:
-      'Tool and command permission rules are the main agent-level control described in its docs. Verify current OS-level sandboxing for your platform and version.',
+      'Правила разрешений для инструментов и команд — основной элемент управления агентом, описанный в документации. Проверьте актуальную песочницу на уровне ОС для вашей платформы и версии.',
     vibe:
-      'Approval policies control when tools need confirmation. Verify current OS-level sandbox isolation for your platform and Vibe version.',
+      'Политики подтверждений управляют тем, когда инструмент требует подтверждения. Проверьте актуальную изолированную песочницу на уровне ОС для вашей платформы и версии Vibe.',
   },
   {
     id: 'approvals',
-    criterion: 'Approvals',
+    criterion: 'Подтверждения',
     codex:
-      'A dedicated approval policy, adjustable in-session with <code>/approvals</code>. You choose how often the agent must ask before acting.',
+      'Отдельная политика подтверждений, настраиваемая во время сессии через <code>/approvals</code>. Вы выбираете, как часто агент должен спрашивать перед действием.',
     opencode:
-      'Permission rules decide whether a tool or command is allowed, needs approval (<code>ask</code>), or is denied.',
+      'Правила разрешений определяют, разрешён ли инструмент или команда, требуется ли подтверждение (<code>ask</code>) или действие запрещено.',
     vibe:
-      'Session policies include <code>ask</code>, <code>accept-edits</code>, <code>smart-approve</code>, and <code>auto-approve</code>; choose a conservative default.',
+      'Политики сессии включают <code>ask</code>, <code>accept-edits</code>, <code>smart-approve</code> и <code>auto-approve</code>; выбирайте консервативное значение по умолчанию.',
   },
   {
     id: 'mcp',
     criterion: 'MCP',
     codex:
-      'Supports MCP servers. Configure the servers you trust and keep their tool access deliberate.',
+      'Поддержка MCP-серверов. Настраивайте только доверенные серверы и осознанно ограничивайте доступ их инструментов.',
     opencode:
-      'Local and remote MCP servers, with OAuth for remote servers, plus permissions that can hide or deny individual MCP tools.',
+      'Локальные и удалённые MCP-серверы, OAuth для удалённых серверов, а также разрешения, скрывающие или запрещающие отдельные MCP-инструменты.',
     vibe:
-      'MCP servers and plugins can expose tools; authentication and tool permissions are configurable.',
+      'MCP-серверы и плагины могут предоставлять инструменты; аутентификацию и права инструментов можно настроить.',
   },
   {
     id: 'agents-md',
     criterion: 'AGENTS.md',
     codex:
-      'Project guidance in <code>AGENTS.md</code>: commands, conventions, architecture notes, and boundaries.',
+      'Указания проекта в <code>AGENTS.md</code>: команды, соглашения, заметки об архитектуре и границы.',
     opencode:
-      'Loads global and project <code>AGENTS.md</code> files, supports extra instruction files, and falls back to <code>CLAUDE.md</code> when no <code>AGENTS.md</code> exists.',
+      'Загружает глобальные и проектные файлы <code>AGENTS.md</code>, поддерживает дополнительные файлы инструкций и использует <code>CLAUDE.md</code>, если <code>AGENTS.md</code> отсутствует.',
     vibe:
-      'Reads project <code>AGENTS.md</code> instructions; supports skills, custom agents, and project or user configuration.',
+      'Читает указания проекта в <code>AGENTS.md</code>; поддерживает навыки, пользовательских агентов и проектную или пользовательскую конфигурацию.',
   },
   {
     id: 'ide',
-    criterion: 'Interfaces',
+    criterion: 'Интерфейсы',
     codex:
-      'CLI-first in this course. OpenAI also offers an IDE extension and desktop and cloud experiences around Codex.',
+      'В этом курсе сначала CLI. OpenAI также предлагает расширение для IDE и десктопные и облачные сценарии вокруг Codex.',
     opencode:
-      'Terminal interface, desktop app, and web interface, backed by a local server.',
+      'Терминальный интерфейс, десктопное приложение и веб-интерфейс, работающие через локальный сервер.',
     vibe:
-      'CLI, Vibe Desktop, and ACP-compatible editors such as VS Code and JetBrains.',
+      'CLI, Vibe Desktop и редакторы с поддержкой ACP, такие как VS Code и JetBrains.',
   },
   {
     id: 'pricing',
-    criterion: 'Pricing',
+    criterion: 'Стоимость',
     codex:
-      'CLI source is open source; usage runs through your ChatGPT plan or API billing. Check current OpenAI pricing before budgeting.',
+      'Исходный код CLI открыт, но использование проходит через ваш тариф ChatGPT или API-оплату. Проверяйте актуальные цены OpenAI перед планированием бюджета.',
     opencode:
-      'Free to install and open source; model usage is billed by the provider you connect. Optional paid OpenCode plans exist.',
+      'Бесплатная установка и открытый код; использование модели оплачивается подключённому провайдеру. Существуют также платные тарифы OpenCode.',
     vibe:
-      'CLI source is open source; model usage depends on your Mistral plan, API billing, or connected provider.',
+      'Исходный код CLI открыт; использование модели зависит от вашего тарифа Mistral, API-оплаты или подключённого провайдера.',
   },
   {
     id: 'local-models',
-    criterion: 'Local models',
+    criterion: 'Локальные модели',
     codex:
-      'Not the default path. A local model can only be tried through an OpenAI-compatible provider configuration, with no compatibility guarantee.',
+      'Не путь по умолчанию. Локальную модель можно попробовать только через настройку OpenAI-совместимого провайдера, без гарантии совместимости.',
     opencode:
-      'Built-in discovery for Ollama, LM Studio, and vLLM, plus custom OpenAI-compatible endpoints.',
+      'Встроенное обнаружение Ollama, LM Studio и vLLM, а также собственные OpenAI-совместимые API-шлюзы.',
     vibe:
-      'Local or offline models can be connected through a compatible local endpoint; setup depends on the model server and Vibe version.',
+      'Локальные или офлайн-модели можно подключить через совместимый локальный API-шлюз; настройка зависит от сервера модели и версии Vibe.',
   },
   {
     id: 'customization',
-    criterion: 'Customization',
+    criterion: 'Настраиваемость',
     codex:
-      '<code>config.toml</code>, <code>AGENTS.md</code>, MCP servers, custom model providers, and slash commands cover most workflows.',
+      '<code>config.toml</code>, <code>AGENTS.md</code>, MCP-серверы, собственные провайдеры моделей и слэш-команды покрывают большинство сценариев.',
     opencode:
-      'Config files, custom agents, commands, skills, plugins, MCP servers, and provider or model overrides.',
+      'Файлы конфигурации, пользовательские агенты, команды, навыки, плагины, MCP-серверы и переопределение провайдера или модели.',
     vibe:
-      'Skills, plugins, custom agents, subagents, MCP servers, hooks, and provider or model overrides.',
+      'Навыки, плагины, пользовательские агенты, подагентов, MCP-серверы, хуки и переопределение провайдера или модели.',
   },
   {
     id: 'maturity',
-    criterion: 'Maturity',
+    criterion: 'Зрелость',
     codex:
-      'OpenAI-maintained and fast-moving, with frequent releases. Available features can differ by CLI version and plan.',
+      'Поддерживается OpenAI и быстро развивается, с частыми релизами. Доступные возможности могут различаться по версии CLI и тарифу.',
     opencode:
-      'Fast-moving open source project with a broad provider surface and dedicated documentation. Check release notes before standardizing.',
+      'Быстроразвивающийся проект с открытым кодом с широким набором провайдеров и отдельной документацией. Читайте примечания к релизу перед стандартизацией.',
     vibe:
-      'Fast-moving Mistral product with CLI, Desktop, and ACP surfaces; verify features against the installed version.',
+      'Быстроразвивающийся продукт Mistral с интерфейсами CLI, Desktop и ACP; проверяйте возможности по установленной версии.',
   },
 ];
 
 export const strengths = {
   codex: [
-    'Focused OpenAI path: sign in, choose a model, and start without assembling a provider stack.',
-    'Explicit safety controls: built-in sandbox modes plus a dedicated approval policy and <code>/approvals</code>.',
-    'Small, readable configuration surface built around <code>config.toml</code> and <code>AGENTS.md</code>.',
-    'Backed by OpenAI, with a single documentation home and companion IDE and desktop experiences.',
+    'Сосредоточенный путь OpenAI: войдите, выберите модель и начните без сборки стека провайдеров.',
+    'Явный контроль безопасности: встроенные режимы песочницы, отдельная политика подтверждений и <code>/approvals</code>.',
+    'Небольшая понятная конфигурация на <code>config.toml</code> и <code>AGENTS.md</code>.',
+    'Поддержка OpenAI, единый источник документации и дополнительные интерфейсы для IDE и десктопа.',
   ],
   opencode: [
-    'Provider freedom: built-in connections for many hosted providers, plus custom OpenAI-compatible and local runtimes.',
-    'Granular permission rules — <code>allow</code>, <code>ask</code>, and <code>deny</code> — for tools and commands.',
-    'Extensible through custom agents, commands, skills, plugins, and local or remote MCP servers.',
-    'Several ways to work: terminal interface, desktop app, and web app.',
+    'Свобода провайдеров: встроенные подключения к облачным провайдерам, собственные OpenAI-совместимые и локальные среды выполнения.',
+    'Подробные правила разрешений — <code>allow</code>, <code>ask</code> и <code>deny</code> — для инструментов и команд.',
+    'Расширяемость через пользовательских агентов, команды, навыки, плагины и локальные или удалённые MCP-серверы.',
+    'Несколько способов работы: терминал, десктопное приложение и веб-приложение.',
   ],
   vibe: [
-    'Mistral account sign-in and API-key options, plus configurable custom providers.',
-    'Terminal, desktop, and ACP editor workflows with shared project context.',
-    'Skills, plugins, MCP servers, custom agents, and subagents support reusable workflows.',
-    'Git worktrees, resumable sessions, and explicit approval policies support controlled multi-step work.',
+    'Вход в аккаунт Mistral и API-ключи, а также настраиваемые собственные провайдеры.',
+    'Терминальные, десктопные и ACP-сценарии редактора с общим проектным контекстом.',
+    'Навыки, плагины, MCP-серверы, пользовательские агенты и подагенты поддерживают переиспользуемые сценарии.',
+    'Git worktree, возобновляемые сессии и явные политики подтверждений помогают контролировать многошаговую работу.',
   ],
 };
 
 export const weaknesses = {
   codex: [
-    'OpenAI-first: switching to a non-OpenAI model such as DeepSeek V4.1 Flash is not supported out of the box.',
-    'Local and third-party models depend on compatible provider setups and are not the default workflow.',
-    'Plan and provider changes can affect which models are available to you.',
-    'The CLI moves quickly; flags, model names, and config details can shift between releases.',
+    'Ориентация на OpenAI: переход на модель другого поставщика, такую как DeepSeek V4.1 Flash, из коробки не поддерживается.',
+    'Локальные и сторонние модели зависят от совместимых настроек провайдера и не являются стандартным сценарием.',
+    'Изменения тарифа или провайдера могут влиять на доступные вам модели.',
+    'CLI быстро меняется; флаги, названия моделей и детали конфигурации могут меняться между релизами.',
   ],
   opencode: [
-    'More decisions to make: provider credentials, models, permissions, and plugins all need deliberate setup.',
-    'No single default model or vendor path; quality and cost depend on the provider you connect.',
-    'Permission rules are only as strong as the care you take in writing them.',
-    'Its documented agent safety centers on permissions — verify current sandboxing features for your OS and version.',
+    'Больше решений для настройки: учётные данные провайдера, модели, разрешения и плагины требуют осознанной настройки.',
+    'Нет одного модели или пути поставщика по умолчанию; качество и стоимость зависят от подключённого провайдера.',
+    'Правила разрешений работают только так хорошо, как аккуратно вы их написали.',
+    'Документированная безопасность агента сосредоточена на разрешениях — проверьте актуальные возможности песочницы для вашей ОС и версии.',
   ],
   vibe: [
-    'Feature availability depends on the CLI version, client, and plan; check release notes before relying on a capability.',
-    'Multi-provider and offline setups require more configuration than a single default path.',
-    'A broad extensibility surface needs deliberate permissions and trusted plugins or MCP servers.',
-    'Model quality still depends on the selected model and task; the harness alone does not guarantee better answers.',
+    'Доступность возможностей зависит от версии CLI, клиента и тарифа; читайте примечания к релизу перед использованием возможности.',
+    'Настройки с несколькими провайдерами и офлайн-моделями требуют больше конфигурации, чем один путь по умолчанию.',
+    'Широкая расширяемость требует осознанных разрешений и доверенных плагинов или MCP-серверов.',
+    'Качество модели всё ещё зависит от выбранной модели и задачи; одна обвязка не гарантирует лучшие ответы.',
   ],
 };
 
 export const decisionGuide = [
   {
     id: 'codex',
-    label: 'Choose Codex CLI if…',
+    label: 'Выберите Codex CLI, если…',
     tone: 'codex',
     points: [
-      'You already use a ChatGPT plan or OpenAI API key.',
-      'You want built-in sandbox modes and approvals without adding a provider layer.',
-      'You are learning agent safety on one focused, well-documented harness.',
+      'Вы уже используете тариф ChatGPT или API-ключ OpenAI.',
+      'Хотите встроенные режимы песочницы и подтверждения без добавления слоя провайдера.',
+      'Изучаете безопасность агента на одной сосредоточенной и хорошо документированной обвязке.',
     ],
   },
   {
     id: 'opencode',
-    label: 'Choose OpenCode if…',
+    label: 'Выберите OpenCode, если…',
     tone: 'opencode',
     points: [
-      'You want to switch between model providers or run local models.',
-      'You like tuning permissions, agents, commands, and plugins.',
-      'You want terminal, desktop, and web interfaces from one tool.',
+      'Хотите переключаться между провайдерами моделей или запускать локальные модели.',
+      'Любите настраивать разрешения, агентов, команды и плагины.',
+      'Хотите терминальный, десктопный и веб-интерфейс в одном инструменте.',
     ],
   },
   {
     id: 'vibe',
-    label: 'Choose Mistral Vibe if…',
+    label: 'Выберите Mistral Vibe, если…',
     tone: 'vibe',
     points: [
-      'You want Mistral account sign-in alongside configurable custom providers.',
-      'You value terminal, desktop, and ACP editor workflows with shared project context.',
-      'You want skills, subagents, worktrees, and resumable sessions for structured work.',
+      'Хотите вход в аккаунт Mistral вместе с настраиваемыми собственными провайдерами.',
+      'Цените терминальные, десктопные и ACP-сценарии редактора с общим проектным контекстом.',
+      'Хотите навыки, подагентов, worktree и возобновляемые сессии для структурированной работы.',
     ],
   },
   {
     id: 'both',
-    label: 'Use multiple harnesses if…',
+    label: 'Используйте несколько обвязок, если…',
     tone: 'both',
     points: [
-      'You want to compare approval-first, permission-rule, and policy-driven workflows.',
-      'You want a second harness when a provider changes or has an outage.',
-      'You want to compare how each handles the same <code>AGENTS.md</code> and MCP setup.',
+      'Хотите сравнить сценарии с подтверждениями, правилами разрешений и политиками.',
+      'Хотите вторую обвязку на случай изменения провайдера или сбоя.',
+      'Хотите сравнить, как каждая обвязка обрабатывает одинаковые <code>AGENTS.md</code> и настройку MCP.',
     ],
   },
 ];

@@ -1,78 +1,77 @@
 /**
- * Codex CLI installation checkpoints for Linux Mint.
- * Commands are intentionally small and each step has a safe verification goal.
+ * Контрольные точки установки Codex CLI для Linux Mint.
+ * Команды намеренно короткие, а каждая точка имеет безопасную цель проверки.
  */
 
 export const installSteps = [
   {
     id: 'check-node',
-    kicker: 'Prerequisites',
-    title: 'Check Node.js and npm',
+    kicker: 'Предварительные требования',
+    title: 'Проверьте Node.js и npm',
     description:
-      'Open Terminal and check that Node.js and npm are available. Use a current LTS release; Codex CLI is installed through npm.',
+      'Откройте терминал и проверьте, что Node.js и npm установлены. Используйте актуальную LTS-версию; Codex CLI устанавливается через npm.',
     command: 'node --version && npm --version',
-    note: 'If either command is missing, install Node.js first. An old distribution package may not support the current Codex CLI.',
+    note: 'Если какая-то команда отсутствует, сначала установите Node.js. Старый системный пакет может не поддерживать текущий Codex CLI.',
   },
   {
     id: 'install-codex',
-    kicker: 'Install',
-    title: 'Install Codex CLI globally',
+    kicker: 'Установка',
+    title: 'Установите Codex CLI глобально',
     description:
-      'Install the official <code>@openai/codex</code> package. A global install makes the <code>codex</code> command available in your terminal.',
+      'Установите официальный пакет <code>@openai/codex</code>. Глобальная установка сделает команду <code>codex</code> доступной в терминале.',
     command: 'npm install --global @openai/codex',
-    tip: 'If npm asks for elevated permissions, prefer configuring a user-level npm prefix instead of running random commands with sudo.',
+    tip: 'Если npm просит повышенные права, лучше настроить пользовательский npm-префикс, чем без разбора запускать команды с sudo.',
   },
   {
     id: 'verify-codex',
-    kicker: 'Verify',
-    title: 'Confirm the installation',
-    description:
-      'Check that the new executable is available before starting a session.',
+    kicker: 'Проверка',
+    title: 'Проверьте установку',
+    description: 'Убедитесь, что новый исполняемый файл доступен, прежде чем начинать сессию.',
     command: 'codex --version',
   },
   {
     id: 'practice-repo',
-    kicker: 'Isolate',
-    title: 'Create a disposable practice repository',
+    kicker: 'Изоляция',
+    title: 'Создайте одноразовый тренировочный репозиторий',
     description:
-      'Keep the first agent session away from your real projects. This folder is only for learning and can be deleted later.',
+      'Держите первую сессию агента отдельно от настоящих проектов. Эта папка предназначена только для обучения и её можно удалить позже.',
     command: 'mkdir -p ~/codex-practice && cd ~/codex-practice && git init',
-    note: 'Never point an agent at production files, live credentials, or an important repository during the first session.',
+    note: 'Не направляйте агента на рабочие файлы, рабочие учётные данные или важный репозиторий во время первой сессии.',
   },
   {
     id: 'start-session',
-    kicker: 'Start',
-    title: 'Launch the interactive session',
+    kicker: 'Запуск',
+    title: 'Запустите интерактивную сессию',
     description:
-      'Run Codex from the practice directory. If sign-in is required, follow the browser or device-code flow shown by the CLI.',
+      'Запустите Codex из тренировочного каталога. Если требуется вход в аккаунт, следуйте браузерному или сценарию с кодом устройства, показанному CLI.',
     command: 'codex',
   },
   {
     id: 'choose-model',
-    kicker: 'Model',
-    title: 'Choose a model deliberately',
+    kicker: 'Модель',
+    title: 'Выберите модель осознанно',
     description:
-      'At the Codex prompt, open <code>/model</code> and choose a model available to your account or API key.',
+      'В приглашении Codex откройте <code>/model</code> и выберите модель, доступную вашему аккаунту или API-ключу.',
     command: '/model',
-    commandLabel: 'Inside Codex',
-    note: 'Model availability depends on your plan and provider. Do not assume that every third-party model is supported natively.',
+    commandLabel: 'Внутри Codex',
+    note: 'Доступность модели зависит от тарифа и провайдера. Не утверждайте, что каждая сторонняя модель поддерживается нативно.',
   },
   {
     id: 'approvals',
-    kicker: 'Safety',
-    title: 'Keep approvals conservative',
+    kicker: 'Безопасность',
+    title: 'Оставьте консервативные подтверждения',
     description:
-      'Open <code>/approvals</code> and start with a restrictive policy. For the first exercise, prefer read-only exploration over automatic edits.',
+      'Откройте <code>/approvals</code> и начните с ограничительной политики. Для первого упражнения предпочтительно сначала только читать, а не автоматически изменять файлы.',
     command: '/approvals',
-    commandLabel: 'Inside Codex',
-    tip: 'Full-auto is a later lesson, not the default for a new learner.',
+    commandLabel: 'Внутри Codex',
+    tip: 'Полный авто-режим — это тема следующего урока, а не настройка по умолчанию для начинающего.',
   },
   {
     id: 'first-task',
-    kicker: 'Practice',
-    title: 'Ask for a read-only explanation',
+    kicker: 'Практика',
+    title: 'Попросите объяснить проект без изменений',
     description:
-      'At the Codex prompt, ask: <strong>“Explain the project structure without editing any files.”</strong> Review what the agent reads and what it proposes before allowing any action.',
-    note: 'A successful first session is one where you understand the agent’s actions and can stop it safely.',
+      'В приглашении Codex напишите: <strong>«Объясни структуру проекта, не изменяя ни одного файла».</strong> Просмотрите, что агент читает и что предлагает, прежде чем разрешать действия.',
+    note: 'Успешная первая сессия — та, где вы понимаете действия агента и можете безопасно его остановить.',
   },
 ];

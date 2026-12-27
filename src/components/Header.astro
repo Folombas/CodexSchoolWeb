@@ -1,6 +1,6 @@
 ---
 import Brand from './Brand.astro';
-import ThemeToggle from './ThemeToggle.vue';
+import ThemeToggle from './ThemeToggle.astro';
 import { NAV_LINKS, href, isCurrent } from '../lib/site';
 
 const currentPath = Astro.url.pathname;
@@ -10,7 +10,7 @@ const currentPath = Astro.url.pathname;
   <div class="cs-shell site-header__inner">
     <Brand href="/" />
 
-    <nav class="desktop-nav" aria-label="Primary navigation">
+    <nav class="desktop-nav" aria-label="Основная навигация">
       <ul class="desktop-nav__list">
         {
           NAV_LINKS.map((link) => {
@@ -33,16 +33,16 @@ const currentPath = Astro.url.pathname;
 
     <div class="site-header__actions">
       <a class="btn btn-filled btn-sm site-header__cta" href={href('/school/')}>
-        Start learning
+        Начать обучение
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M5 12h14M13 6l6 6-6 6"></path>
         </svg>
       </a>
 
-      <ThemeToggle client:load />
+      <ThemeToggle />
 
       <details class="mobile-menu" data-mobile-menu>
-        <summary class="mobile-menu__trigger" aria-label="Open navigation menu">
+        <summary class="mobile-menu__trigger" aria-label="Открыть меню навигации">
           <svg class="mobile-menu__icon mobile-menu__icon--open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <path d="M4 7h16M4 12h16M4 17h16"></path>
           </svg>
@@ -51,8 +51,8 @@ const currentPath = Astro.url.pathname;
           </svg>
         </summary>
 
-        <nav class="mobile-menu__panel" aria-label="Mobile navigation">
-          <p class="mobile-menu__eyebrow">Explore CodexSchool</p>
+        <nav class="mobile-menu__panel" aria-label="Мобильная навигация">
+          <p class="mobile-menu__eyebrow">Разделы HarnessSchool</p>
           <ul class="mobile-menu__list">
             {
               NAV_LINKS.map((link, index) => {
@@ -76,7 +76,7 @@ const currentPath = Astro.url.pathname;
             }
           </ul>
           <a class="btn btn-filled mobile-menu__cta" href={href('/school/')}>
-            Start learning
+            Начать обучение
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6"></path>
             </svg>

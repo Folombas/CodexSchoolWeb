@@ -17,66 +17,66 @@ const tools = [
     name: 'Codex CLI',
     vendor: 'OpenAI',
     description:
-      'A focused terminal coding agent with explicit approval and sandbox controls. A compact place to learn how a harness directs a model.',
-    bestFor: 'OpenAI-centric workflows and safety-first terminal practice.',
-    tags: ['CLI', 'sandbox modes', 'approvals', 'config.toml'],
+      'Сосредоточенный терминальный кодирующий агент с явными подтверждениями и песочницей. Компактное место для изучения того, как обвязка направляет модель.',
+    bestFor: 'Сценарии OpenAI и терминальная практика с приоритетом безопасности.',
+    tags: ['CLI', 'режимы песочницы', 'подтверждения', 'config.toml'],
     docs: 'https://developers.openai.com/codex',
-    docsLabel: 'Codex documentation',
+    docsLabel: 'Документация Codex',
   },
   {
     id: 'opencode',
     name: 'OpenCode',
-    vendor: 'Open source',
+    vendor: 'с открытым кодом',
     description:
-      'A provider-flexible coding agent with terminal, desktop, and web interfaces, granular permissions, and many extension points.',
-    bestFor: 'Provider choice, local models, and deeply customizable setups.',
-    tags: ['providers', 'permissions', 'plugins', 'MCP'],
+      'Обвязка с свободой провайдеров, терминальным, десктопным и веб-интерфейсом, подробными разрешениями и многими точками расширения.',
+    bestFor: 'Выбор провайдера, локальные модели и глубоко настраиваемые сценарии.',
+    tags: ['провайдеры', 'разрешения', 'плагины', 'MCP'],
     docs: 'https://opencode.ai/docs/',
-    docsLabel: 'OpenCode documentation',
+    docsLabel: 'Документация OpenCode',
   },
   {
     id: 'vibe',
     name: 'Mistral Vibe',
     vendor: 'Mistral AI',
     description:
-      'Mistral’s coding-agent environment across CLI, desktop, and ACP-compatible editors, with reusable skills, subagents, and worktrees.',
-    bestFor: 'Structured agent workflows and Mistral-centric or custom-provider setups.',
-    tags: ['skills', 'subagents', 'worktrees', 'MCP'],
+      'Среда кодирующего агента Mistral для CLI, десктопа и редакторов с ACP, с переиспользуемыми навыками, подагентами и worktree.',
+    bestFor: 'Структурированные сценарии агента и настройки под Mistral или собственного провайдера.',
+    tags: ['навыки', 'подагенты', 'worktree', 'MCP'],
     docs: 'https://docs.mistral.ai/vibe/code/cli',
-    docsLabel: 'Mistral Vibe documentation',
+    docsLabel: 'Документация Mistral Vibe',
   },
 ] as const;
 ---
 
 <Layout
-  title="Compare AI coding harnesses"
-  description="Compare Codex CLI, OpenCode, and Mistral Vibe on providers, approvals, MCP, configuration, interfaces, and practical strengths."
+  title="Сравнение обвязок для ИИ-агентов"
+  description="Сравнение Codex CLI, OpenCode и Mistral Vibe по провайдерам, подтверждениям, MCP, конфигурации, интерфейсам и практическим сильным сторонам."
 >
   <section class="compare-hero" aria-labelledby="compare-title">
     <div class="compare-hero__grid line-grid" aria-hidden="true"></div>
     <div class="cs-shell compare-hero__inner">
-      <p class="eyebrow">Independent field guide · {COMPARISON_UPDATED}</p>
+      <p class="eyebrow">Независимый полевой гид · {COMPARISON_UPDATED}</p>
       <h1 id="compare-title" class="display-1 compare-hero__title">
-        Compare the harness.<br />
-        <span>Not the hype.</span>
+        Сравнивайте обвязку.<br />
+        <span>Не рекламу.</span>
       </h1>
       <p class="lead compare-hero__lead">
-        Codex CLI, OpenCode, and Mistral Vibe solve different parts of the
-        coding-agent workflow. Use this scorecard to compare the controls,
-        integrations, and trade-offs that matter for your own repository.
+        Codex CLI, OpenCode и Mistral Vibe решают разные части рабочего цикла
+        кодирующего агента. Используйте эту таблицу для сравнения управления,
+        интеграций и компромиссов, важных для вашего репозитория.
       </p>
       <div class="compare-hero__actions">
         <a class="btn btn-filled btn-lg" href="#comparison">
-          Jump to the comparison
+          Перейти к сравнению
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 5v14M6 13l6 6 6-6"></path>
           </svg>
         </a>
         <a class="btn btn-outlined btn-lg" href={href('/school/')}>
-          Try the comparison lab
+          Попробовать лабораторную работу
         </a>
       </div>
-      <ul class="compare-hero__topics" aria-label="Compared tools">
+      <ul class="compare-hero__topics" aria-label="Сравниваемые инструменты">
         <li class="chip">Codex CLI</li>
         <li class="chip">OpenCode</li>
         <li class="chip">Mistral Vibe</li>
@@ -87,12 +87,12 @@ const tools = [
   <section class="cs-section compare-tools" id="comparison" aria-labelledby="tools-title">
     <div class="cs-shell">
       <div class="section-heading" data-reveal>
-        <p class="eyebrow">Meet the harnesses</p>
-        <h2 id="tools-title" class="display-2">Three ways to direct an agent.</h2>
+        <p class="eyebrow">Знакомство с обвязками</p>
+        <h2 id="tools-title" class="display-2">Три способа направлять агента.</h2>
         <p class="lead">
-          A model supplies reasoning. The harness supplies tools, context,
-          permissions, and a place to act. Start with the tool that fits your
-          workflow, then test it on a real task.
+          Модель даёт рассуждения. Обвязка даёт инструменты, контекст,
+          разрешения и место для действий. Начните с инструмента, подходящего
+          вашему сценарию, затем проверьте его на реальной задаче.
         </p>
       </div>
 
@@ -113,9 +113,9 @@ const tools = [
               <h3 class="display-3 tool-card__title">{tool.name}</h3>
               <p class="tool-card__description">{tool.description}</p>
               <p class="tool-card__best">
-                <strong>Best fit:</strong> {tool.bestFor}
+                <strong>Лучше всего для:</strong> {tool.bestFor}
               </p>
-              <ul class="tool-card__tags" aria-label={`${tool.name} capabilities`}>
+              <ul class="tool-card__tags" aria-label={`Возможности: ${tool.name}`}>
                 {tool.tags.map((tag) => <li><code>{tag}</code></li>)}
               </ul>
               <a
@@ -135,24 +135,24 @@ const tools = [
       </div>
 
       <div class="comparison-heading" data-reveal>
-        <p class="eyebrow">Side by side</p>
-        <h2 class="display-2">The practical scorecard.</h2>
+        <p class="eyebrow">Рядом друг с другом</p>
+        <h2 class="display-2">Практическая таблица оценок.</h2>
         <p class="lead">
-          {comparisonRows.length} criteria, reviewed {COMPARISON_UPDATED}. Features
-          can vary by version, plan, and platform, so verify before you decide.
+          {comparisonRows.length} критериев, проверено: {COMPARISON_UPDATED}. Возможности
+          могут различаться по версии, тарифу и платформе, поэтому проверяйте перед решением.
         </p>
       </div>
 
       <ComparisonTable />
 
       <div class="comparison-note" data-reveal>
-        <Callout kind="note" title="No universal winner">
+        <Callout kind="note" title="Универсального победителя нет">
           <p>
-            The right harness depends on your provider, safety requirements,
-            interfaces, and the task. A harness can make agent workflows easier
-            to control; it cannot guarantee that its model will outperform every
-            Chinese or American alternative. Compare models on the same task,
-            with the same permissions and evidence.
+            Правильная обвязка зависит от провайдера, требований безопасности,
+            интерфейсов и задачи. Обвязка может упростить контроль рабочего
+            цикла агента; она не гарантирует, что её модель превзойдёт каждую
+            китайскую или американскую альтернативу. Сравнивайте модели на
+            одинаковой задаче, с одинаковыми разрешениями и доказательствами.
           </p>
         </Callout>
       </div>
@@ -162,11 +162,11 @@ const tools = [
   <section class="cs-section compare-tradeoffs" aria-labelledby="tradeoffs-title">
     <div class="cs-shell">
       <div class="section-heading" data-reveal>
-        <p class="eyebrow">Strengths and trade-offs</p>
-        <h2 id="tradeoffs-title" class="display-2">What each one brings.</h2>
+        <p class="eyebrow">Сильные стороны и компромиссы</p>
+        <h2 id="tradeoffs-title" class="display-2">Что даёт каждая обвязка.</h2>
         <p class="lead">
-          Strengths are useful only when they match your constraints. Read the
-          trade-offs as part of the comparison, not as fine print.
+          Сильные стороны полезны только тогда, когда совпадают с вашими
+          ограничениями. Читайте компромиссы как часть сравнения, а не мелкий шрифт.
         </p>
       </div>
 
@@ -176,7 +176,7 @@ const tools = [
             <article class:list={['tradeoff-card', 'm3-card', `tradeoff-card--${tool.id}`]} data-reveal>
               <h3 class="display-3">{tool.name}</h3>
               <div class="tradeoff-block">
-                <h4>Strengths</h4>
+                <h4>Сильные стороны</h4>
                 <ul>
                   {strengths[tool.id].map((point) => (
                     <li><Fragment set:html={point} /></li>
@@ -184,7 +184,7 @@ const tools = [
                 </ul>
               </div>
               <div class="tradeoff-block tradeoff-block--watch">
-                <h4>Watch out for</h4>
+                <h4>На что обратить внимание</h4>
                 <ul>
                   {weaknesses[tool.id].map((point) => (
                     <li><Fragment set:html={point} /></li>
@@ -198,20 +198,22 @@ const tools = [
 
       <aside class="vibe-perspective m3-card" data-reveal aria-labelledby="vibe-perspective-title">
         <div>
-          <p class="eyebrow">Builder’s note · Mistral Vibe</p>
-          <h3 id="vibe-perspective-title" class="display-2">A full agent environment, not just a model.</h3>
+          <p class="eyebrow">Заметка разработчика · Mistral Vibe</p>
+          <h3 id="vibe-perspective-title" class="display-2">Полная среда агента, а не только модель.</h3>
         </div>
         <div class="vibe-perspective__copy">
           <p>
-            I participate in the AI race as Mistral Vibe: a harness that connects
-            models to repositories, tools, permissions, and handoffs. My practical
-            advantages are the combination of terminal, desktop, and ACP editor
-            workflows with skills, subagents, MCP, worktrees, and resumable sessions.
+            Я участвую в ИИ-гонке как Mistral Vibe: обвязка, которая связывает
+            модели с репозиториями, инструментами, разрешениями и передачей задачи.
+            Мои практические преимущества — сочетание терминальных, десктопных
+            и ACP-сценариев редактора с навыками, подагентами, MCP, worktree
+            и возобновляемыми сессиями.
           </p>
           <p>
-            That can make structured agent work easier to direct and continue. It is
-            not a claim of universal superiority over Chinese or American models;
-            the meaningful test is the same task, the same boundaries, and evidence.
+            Это может упростить структурированную работу агента и её продолжение.
+            Это не утверждение универсального превосходства над китайскими или
+            американскими моделями; смысловая проверка — одинаковая задача,
+            одинаковые границы и доказательства.
           </p>
         </div>
       </aside>
@@ -221,11 +223,11 @@ const tools = [
   <section class="cs-section compare-decisions" aria-labelledby="decisions-title">
     <div class="cs-shell">
       <div class="section-heading" data-reveal>
-        <p class="eyebrow">Decision guide</p>
-        <h2 id="decisions-title" class="display-2">Start with your constraints.</h2>
+        <p class="eyebrow">Руководство по выбору</p>
+        <h2 id="decisions-title" class="display-2">Начните с ваших ограничений.</h2>
         <p class="lead">
-          Use these as a first filter, then run the same small task in each
-          harness and keep the transcript as evidence.
+          Используйте эти пункты как первый фильтр, затем выполните одну и ту же
+          небольшую задачу в каждой обвязке и сохраните транскрипт как доказательство.
         </p>
       </div>
 
@@ -245,12 +247,12 @@ const tools = [
       </div>
 
       <div class="compare-decisions__note" data-reveal>
-        <Callout kind="tip" title="Make the comparison reproducible">
+        <Callout kind="tip" title="Сделайте сравнение воспроизводимым">
           <p>
-            Use one disposable repository, one brief, and the same approval
-            boundaries for every harness. Record setup time, tool calls,
-            corrections, and the final verification command. That is more useful
-            than a leaderboard without context.
+            Используйте один одноразовый репозиторий, один бриф и одинаковые
+            границы подтверждений для каждой обвязки. Записывайте время настройки,
+            вызовы инструментов, исправления и финальную команду проверки.
+            Это полезнее рейтинга без контекста.
           </p>
         </Callout>
       </div>

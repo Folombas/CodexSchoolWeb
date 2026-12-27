@@ -9,40 +9,40 @@ const pad = (value: number) => String(value).padStart(2, '0');
 ---
 
 <Layout
-  title="AI coding agent FAQ"
-  description="Straight answers about Codex CLI, OpenCode, approvals, sandbox safety, DeepSeek, pricing, prerequisites, and choosing a learning path."
+  title="Часто задаваемые вопросы об ИИ-агентах"
+  description="Прямые ответы о Codex CLI, OpenCode, подтверждениях, безопасности песочницы, DeepSeek, стоимости, необходимых навыках и выборе пути обучения."
 >
   <PageHero
-    eyebrow="Questions · Straight answers"
-    title="Straight answers."
-    accent="No hot takes."
-    description="Practical answers about choosing a harness, keeping agent sessions safe, using different providers, and knowing where to start."
+    eyebrow="Вопросы · Прямые ответы"
+    title="Прямые ответы."
+    accent="Без модных аргументов."
+    description="Практические ответы о выборе обвязки, безопасности сессий агента, работе с разными провайдерами и том, с чего начать."
   >
     <div class="page-actions">
       <a class="btn btn-filled btn-lg" href="#faq-list">
-        Read the FAQ
+        Читать вопросы и ответы
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 5v14M6 13l6 6 6-6"></path>
         </svg>
       </a>
-      <a class="btn btn-outlined btn-lg" href={href('/compare/')}>Compare the harnesses</a>
+      <a class="btn btn-outlined btn-lg" href={href('/compare/')}>Сравнить обвязки</a>
     </div>
-    <ul class="page-topics" aria-label="FAQ topics">
-      <li class="chip">{faqItems.length} FAQs</li>
-      <li class="chip">safety</li>
-      <li class="chip">providers</li>
-      <li class="chip">learning path</li>
+    <ul class="page-topics" aria-label="Темы вопросов">
+      <li class="chip">{faqItems.length} вопросов</li>
+      <li class="chip">безопасность</li>
+      <li class="chip">провайдеры</li>
+      <li class="chip">путь обучения</li>
     </ul>
   </PageHero>
 
   <section class="cs-section faq-section" id="faq-list" aria-labelledby="faq-title">
     <div class="cs-shell cs-shell--narrow">
       <div class="section-heading" data-reveal>
-        <p class="eyebrow">Frequently asked</p>
-        <h2 id="faq-title" class="display-2">The questions people actually ask.</h2>
+        <p class="eyebrow">Часто задаваемые вопросы</p>
+        <h2 id="faq-title" class="display-2">Вопросы, которые люди действительно задают.</h2>
         <p class="lead">
-          Open a question to read the answer. Tool details can change, so the
-          answers include the context you need to verify them.
+          Откройте вопрос, чтобы прочитать ответ. Сведения об инструментах
+          меняются, поэтому ответы включают контекст для самостоятельной проверки.
         </p>
       </div>
 
@@ -68,13 +68,13 @@ const pad = (value: number) => String(value).padStart(2, '0');
       </div>
 
       <div class="faq-section__note" data-reveal>
-        <Callout kind="note" title="Want to practice the answer?">
+        <Callout kind="note" title="Хотите отработать ответ на практике?">
           <p>
-            The curriculum turns these questions into hands-on labs. Start with
-            installation, then learn how approvals and durable project context
-            keep an agent useful without giving it unchecked access.
+            Программа превращает эти вопросы в лабораторные работы. Начните с
+            установки, затем узнайте, как подтверждения и долговременный контекст
+            проекта делают агента полезным без неконтролируемого доступа.
           </p>
-          <p><a href={href('/school/')}>Open the six-module curriculum →</a></p>
+          <p><a href={href('/school/')}>Открыть программу из шести модулей →</a></p>
         </Callout>
       </div>
     </div>

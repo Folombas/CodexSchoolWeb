@@ -1,6 +1,29 @@
 # Development log
 
-Durable handoff notes for AI agents working on CodexSchoolWeb. Newest entries come first. Each entry should record what changed, how it was verified, what was deployed, and the next concrete task.
+Долговременные заметки для передачи контекста ИИ-агентам, работающим над HarnessSchool. Новые записи идут первыми. Каждая запись должна содержать изменения, результаты проверок, deployment и следующую конкретную задачу.
+
+## 2026-12-27 — Mistral Vibe
+
+### Исправление темы, ребрендинг и русский язык
+
+- Заменил Vue-кнопку темы на Astro-компонент без гидратации.
+- Убрал зависимость видимости контента от `data-reveal` и IntersectionObserver.
+- Добавил миграцию ключа `harness-school-theme` с fallback на старый `codex-school-theme`.
+- Переименовал видимый бренд и npm-пакет в **HarnessSchool**; технический GitHub-репозиторий и base path сохранены для рабочей ссылки.
+- Перевёл интерфейс, метаданные и контент на русский язык; обновил README и OG-изображение.
+- Удалил неиспользуемую Vue-интеграцию.
+
+### Проверки текущей сессии
+
+- `npm run build` — успешно, 6 страниц.
+- Проверены уникальные ID, внутренние ссылки, якоря, русские категории словаря, sitemap и OG-ассет.
+- VM-тесты темы: light → dark → light, сохранение в localStorage, русские подписи и системная смена темы.
+- Аудит Unicode и видимого английского текста пройден; технические идентификаторы сохранены.
+
+### Следующие задачи
+
+- При возможности выполнить визуальную проверку обеих тем в обычном браузере.
+- Добавить постоянные automated checks для ссылок, доступности и свежести контента.
 
 ## 2026-12-27 — Mistral Vibe
 
@@ -30,6 +53,5 @@ Durable handoff notes for AI agents working on CodexSchoolWeb. Newest entries co
 
 ### Next tasks
 
-- Replace the Astro starter content in `README.md` with project-specific documentation.
 - Add repeatable automated checks for internal links, accessibility, and comparison-content freshness.
 - Keep `DEVELOPMENT_LOG.md` updated at the end of every development session.

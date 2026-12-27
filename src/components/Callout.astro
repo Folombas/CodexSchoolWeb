@@ -8,10 +8,10 @@ interface Props {
 const { kind = 'note', title, class: className = '' } = Astro.props;
 
 const defaultTitles: Record<string, string> = {
-  note: 'Good to know',
-  tip: 'Try this',
-  warning: 'Watch out',
-  danger: 'Risk',
+  note: 'Полезно знать',
+  tip: 'Попробуйте',
+  warning: 'Обратите внимание',
+  danger: 'Риск',
 };
 
 const heading = title ?? defaultTitles[kind];

@@ -14,13 +14,13 @@ function normalizeBase(value: string | undefined): string {
 export const BASE = normalizeBase(import.meta.env.BASE_URL);
 
 export const SITE = {
-  name: 'CodexSchool',
+  name: 'HarnessSchool',
   url: (import.meta.env.SITE ?? 'https://folombas.github.io').replace(/\/+$/, ''),
-  tagline: 'From meat proxy to AI engineer',
+  tagline: 'От ручного прокси к ИИ-инженеру',
   description:
-    'Learn AI coding harnesses the practical way: install Codex CLI on Linux Mint, compare it with OpenCode, and grow from meat proxy to AI engineer.',
+    'Практическое изучение обвязок для ИИ-агентов: установка Codex CLI в Linux Mint, сравнение с OpenCode и Mistral Vibe и переход от ручного прокси к ИИ-инженеру.',
   repo: 'https://github.com/Folombas/CodexSchoolWeb',
-  themeStorageKey: 'codex-school-theme',
+  themeStorageKey: 'harness-school-theme',
 } as const;
 
 export interface NavLink {
@@ -29,12 +29,12 @@ export interface NavLink {
 }
 
 export const NAV_LINKS: NavLink[] = [
-  { label: 'Home', href: '/' },
-  { label: 'Install', href: '/install/' },
-  { label: 'Compare', href: '/compare/' },
-  { label: 'School', href: '/school/' },
-  { label: 'Glossary', href: '/glossary/' },
-  { label: 'FAQ', href: '/faq/' },
+  { label: 'Главная', href: '/' },
+  { label: 'Установка', href: '/install/' },
+  { label: 'Сравнение', href: '/compare/' },
+  { label: 'Школа', href: '/school/' },
+  { label: 'Словарь', href: '/glossary/' },
+  { label: 'Вопросы', href: '/faq/' },
 ];
 
 /** Prefix an app-relative path with the configured base path. */

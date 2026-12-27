@@ -10,27 +10,27 @@ const pad = (value: number) => String(value).padStart(2, '0');
 ---
 
 <Layout
-  title="Six-module AI agent curriculum"
-  description="Learn AI coding harnesses through six practical modules: installation, approvals, AGENTS.md, MCP, real workflows, and harness comparison."
+  title="Учебная программа по ИИ-агентам из шести модулей"
+  description="Изучайте обвязки для ИИ-агентов через шесть практических модулей: установка, подтверждения, AGENTS.md, MCP, реальные сценарии и сравнение обвязок."
 >
   <PageHero
-    eyebrow="The CodexSchool curriculum"
-    title="From meat proxy"
-    accent="to AI engineer."
-    description="Six practical modules take you from a clean installation to an evidence-based harness decision. Every module ends with homework and an artifact you keep."
+    eyebrow="Программа HarnessSchool"
+    title="От ручного прокси"
+    accent="к ИИ-инженеру."
+    description="Шесть практических модулей проводят от чистой установки до осознанного выбора обвязки на доказательствах. В конце каждого модуля — домашнее задание и результат, который остаётся у вас."
   >
     <div class="page-actions">
       <a class="btn btn-filled btn-lg" href="#curriculum">
-        Open the learning path
+        Открыть программу обучения
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 5v14M6 13l6 6 6-6"></path>
         </svg>
       </a>
-      <a class="btn btn-outlined btn-lg" href={href('/install/')}>Install Codex CLI</a>
+      <a class="btn btn-outlined btn-lg" href={href('/install/')}>Установить Codex CLI</a>
     </div>
-    <ul class="page-topics" aria-label="Curriculum topics">
-      <li class="chip">6 modules</li>
-      <li class="chip">labs + homework</li>
+    <ul class="page-topics" aria-label="Темы программы">
+      <li class="chip">6 модулей</li>
+      <li class="chip">лабораторные работы + домашние задания</li>
       <li class="chip">AGENTS.md</li>
       <li class="chip">MCP</li>
     </ul>
@@ -39,15 +39,15 @@ const pad = (value: number) => String(value).padStart(2, '0');
   <section class="cs-section school-curriculum" id="curriculum" aria-labelledby="curriculum-title">
     <div class="cs-shell">
       <div class="section-heading" data-reveal>
-        <p class="eyebrow">The path</p>
-        <h2 id="curriculum-title" class="display-2">Learn by directing a real agent.</h2>
+        <p class="eyebrow">Путь обучения</p>
+        <h2 id="curriculum-title" class="display-2">Учитесь, направляя настоящего агента.</h2>
         <p class="lead">
-          Do not just collect prompts. Install a harness, set boundaries, write
-          durable context, connect a tool, and verify the result.
+          Не просто собирайте промпты. Установите обвязку, задайте границы,
+          напишите долговременный контекст, подключите инструмент и проверьте результат.
         </p>
       </div>
 
-      <nav class="school-nav" aria-label="Jump to a module" data-reveal>
+      <nav class="school-nav" aria-label="Перейти к модулю" data-reveal>
         {
           modules.map((mod) => (
             <a class="chip" href={`#module-${mod.number}`}>
@@ -66,13 +66,13 @@ const pad = (value: number) => String(value).padStart(2, '0');
       </div>
 
       <div class="school-curriculum__note" data-reveal>
-        <Callout kind="tip" title="Keep evidence from every lab">
+        <Callout kind="tip" title="Сохраняйте доказательства каждой лабораторной работы">
           <p>
-            Save the prompt, the agent’s actions, and the command that proved the
-            result. In Module 6 you will use that evidence to compare harnesses
-            instead of relying on a hot take.
+            Сохраняйте промпт, действия агента и команду, доказавшую результат.
+            В шестом модуле вы используете эти доказательства для сравнения
+            обвязок, а не для веры в модный аргумент.
           </p>
-          <p><a href={href('/compare/')}>Open the comparison scorecard →</a></p>
+          <p><a href={href('/compare/')}>Открыть таблицу сравнения →</a></p>
         </Callout>
       </div>
     </div>

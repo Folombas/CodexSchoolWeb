@@ -6,19 +6,19 @@ const year = new Date().getFullYear();
 const explore = NAV_LINKS.filter((link) => link.href !== '/');
 const externalLinks = [
   {
-    label: 'OpenAI Codex docs',
+    label: 'Документация OpenAI Codex',
     href: 'https://developers.openai.com/codex',
-    note: 'Official documentation',
+    note: 'Официальная документация',
   },
   {
-    label: 'OpenCode docs',
+    label: 'Документация OpenCode',
     href: 'https://opencode.ai/docs/',
-    note: 'Official documentation',
+    note: 'Официальная документация',
   },
   {
-    label: 'Mistral Vibe docs',
+    label: 'Документация Mistral Vibe',
     href: 'https://docs.mistral.ai/vibe/code/cli',
-    note: 'Official documentation',
+    note: 'Официальная документация',
   },
 ];
 ---
@@ -29,19 +29,19 @@ const externalLinks = [
       <div class="site-footer__brand">
         <Brand href="/" />
         <p class="site-footer__blurb">
-          A practical, independent school for working with AI coding harnesses.
-          Compare Codex CLI, OpenCode, and Mistral Vibe, and learn to direct
-          agents with clear context, permissions, and evidence.
+          Независимая практическая школа работы с обвязками ИИ-агентов.
+          Сравнивайте Codex CLI, OpenCode и Mistral Vibe и учитесь направлять
+          агентов с понятным контекстом, разрешениями и доказательствами.
         </p>
-        <div class="site-footer__badges" aria-label="Project facts">
+        <div class="site-footer__badges" aria-label="Факты о проекте">
           <span class="chip">Astro</span>
-          <span class="chip">Tailwind v4</span>
-          <span class="chip">Vue islands</span>
+          <span class="chip">Tailwind 4</span>
+          <span class="chip">Vue-компоненты</span>
         </div>
       </div>
 
-      <nav class="site-footer__col" aria-label="Explore CodexSchool">
-        <h2 class="site-footer__heading">Explore</h2>
+      <nav class="site-footer__col" aria-label="Разделы HarnessSchool">
+        <h2 class="site-footer__heading">Разделы</h2>
         <ul class="site-footer__list">
           {
             explore.map((link) => (
@@ -56,7 +56,7 @@ const externalLinks = [
       </nav>
 
       <div class="site-footer__col">
-        <h2 class="site-footer__heading">Primary sources</h2>
+        <h2 class="site-footer__heading">Основные источники</h2>
         <ul class="site-footer__list">
           {
             externalLinks.map((link) => (
@@ -82,7 +82,7 @@ const externalLinks = [
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span>Source on GitHub</span>
+              <span>Исходный код на GitHub</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M7 17 17 7M9 7h8v8"></path>
               </svg>
@@ -90,17 +90,17 @@ const externalLinks = [
           </li>
         </ul>
         <p class="site-footer__note">
-          Tool details change quickly. Verify model names, flags, and pricing
-          in official documentation before relying on them.
+          Сведения об инструментах быстро меняются. Проверяйте названия моделей,
+          флаги и цены в официальной документации перед использованием.
         </p>
       </div>
     </div>
 
     <div class="site-footer__bottom">
-      <p>© {year} CodexSchool. Independent learning project — not affiliated with OpenAI, OpenCode, or Mistral.</p>
+      <p>© {year} HarnessSchool. Независимый учебный проект — не связан с OpenAI, OpenCode или Mistral.</p>
       <p class="site-footer__built">
-        Built with Astro, Tailwind CSS &amp; Vue.
-        <a href="#main-content" class="site-footer__top-link">Back to top ↑</a>
+        Собрано с Astro, Tailwind CSS и Vue.
+        <a href="#main-content" class="site-footer__top-link">Наверх ↑</a>
       </p>
     </div>
   </div>

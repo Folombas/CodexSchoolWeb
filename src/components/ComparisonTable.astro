@@ -15,27 +15,27 @@ const { rows = comparisonRows, updated = COMPARISON_UPDATED } = Astro.props;
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4" />
       </svg>
-      Swipe or scroll sideways to compare every criterion.
+      Проведите пальцем или прокрутите таблицу, чтобы сравнить все критерии.
     </p>
     <p class="comparison__updated">
       <span class="comparison__updated-dot" aria-hidden="true"></span>
-      Reviewed {updated} · verify before you decide
+      Проверено: {updated} · проверьте перед выбором
     </p>
   </div>
 
   <div
     class="comparison__scroller"
     role="region"
-    aria-label={`Codex CLI, OpenCode, and Mistral Vibe compared across ${rows.length} criteria`}
+    aria-label={`Codex CLI, OpenCode и Mistral Vibe сравниваются по критериям: ${rows.length}`}
     tabindex="0"
   >
     <table class="comparison__table">
       <caption class="sr-only">
-        Comparison of Codex CLI, OpenCode, and Mistral Vibe across {rows.length} criteria, reviewed {updated}.
+        Сравнение Codex CLI, OpenCode и Mistral Vibe по критериям: {rows.length}. Проверено: {updated}.
       </caption>
       <thead>
         <tr>
-          <th scope="col" class="comparison__criterion comparison__criterion--head">Criterion</th>
+          <th scope="col" class="comparison__criterion comparison__criterion--head">Критерий</th>
           <th scope="col" class="comparison__head comparison__head--codex">
             <span class="comparison__brand">
               <span class="comparison__brand-mark comparison__brand-mark--codex" aria-hidden="true">
@@ -58,7 +58,7 @@ const { rows = comparisonRows, updated = COMPARISON_UPDATED } = Astro.props;
               </span>
               <span class="comparison__brand-text">
                 <span class="comparison__brand-name">OpenCode</span>
-                <span class="comparison__brand-sub">Open source</span>
+                <span class="comparison__brand-sub">с открытым кодом</span>
               </span>
             </span>
           </th>

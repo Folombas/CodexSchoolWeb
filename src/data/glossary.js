@@ -1,163 +1,163 @@
 /**
- * CodexSchool glossary. Definitions are learning aids written for this site,
- * not vendor documentation. Tool-specific details are as of December 2026.
+ * Словарь HarnessSchool. Определения — учебные пояснения для этого сайта,
+ * не документация поставщиков. Сведения об инструментах актуальны на декабрь 2026 года.
  */
 
 export const glossaryCategories = [
-  'All',
-  'Foundations',
-  'Harnesses',
-  'Safety & control',
-  'Context & config',
-  'Models & providers',
+  'Все',
+  'Основы',
+  'Обвязки',
+  'Безопасность и управление',
+  'Контекст и конфигурация',
+  'Модели и провайдеры',
 ];
 
 export const glossaryTerms = [
   {
     id: 'meat-proxy',
-    term: 'Meat proxy',
-    category: 'Foundations',
+    term: 'Ручной прокси',
+    category: 'Основы',
     definition:
-      'A joking name for a developer who manually copies prompts, code, and error messages between a chat model and the terminal. The "meat proxy" does all the shuttling and verification; the model never touches the repository directly.',
+      'Шутливое название разработчика, который вручную переносит промпты, код и сообщения об ошибках между чат-моделью и терминалом. «Ручной прокси» выполняет всю переноску и проверку; модель не обращается к репозиторию напрямую.',
   },
   {
     id: 'harness',
-    term: 'Harness',
-    category: 'Foundations',
+    term: 'Обвязка',
+    category: 'Основы',
     definition:
-      'The software layer that turns a raw language model into a coding agent. A harness assembles context, exposes tools, runs commands, applies edits, and enforces approvals or permissions.',
+      'Программный слой, который превращает обычную языковую модель в агента для программирования. Обвязка собирает контекст, предоставляет инструменты, запускает команды, применяет правки и проверяет подтверждения или разрешения.',
   },
   {
     id: 'coding-agent',
-    term: 'Coding agent',
-    category: 'Foundations',
+    term: 'Агент для программирования',
+    category: 'Основы',
     definition:
-      'An AI system that can inspect a codebase, plan steps, edit files, run commands, and check results with limited human prompting. The model supplies reasoning; the harness supplies hands and guardrails.',
+      'ИИ-система, которая может изучать кодовую базу, планировать шаги, изменять файлы, запускать команды и проверять результаты с ограниченным числом подсказок человека. Модель даёт рассуждения; обвязка даёт инструменты и ограничения.',
   },
   {
     id: 'tool-call',
-    term: 'Tool call',
-    category: 'Foundations',
+    term: 'Вызов инструмента',
+    category: 'Основы',
     definition:
-      'A structured request from a model asking the harness to do something outside the chat: read a file, search, run a command, or call an MCP tool. The harness — and sometimes you — decides whether it executes.',
+      'Структурированный запрос модели к обвязке выполнить действие вне чата: прочитать файл, найти информацию, запустить команду или вызвать инструмент MCP. Обвязка — и иногда вы — решает, выполнять ли запрос.',
   },
   {
     id: 'codex-cli',
     term: 'Codex CLI',
-    category: 'Harnesses',
+    category: 'Обвязки',
     definition:
-      'OpenAI\'s coding agent that runs locally in your terminal. CodexSchool uses it as the primary harness for learning installation, <code>/model</code>, <code>/approvals</code>, <code>config.toml</code>, and <code>AGENTS.md</code>.',
+      'Кодирующий агент OpenAI, работающий локально в терминале. HarnessSchool использует его как основную обвязку для изучения установки, <code>/model</code>, <code>/approvals</code>, <code>config.toml</code> и <code>AGENTS.md</code>.',
   },
   {
     id: 'opencode',
     term: 'OpenCode',
-    category: 'Harnesses',
+    category: 'Обвязки',
     definition:
-      'An open source coding agent available as a terminal interface, desktop app, and web app. It connects to many model providers and is configured with <code>opencode.json(c)</code>, permission rules, agents, and MCP servers.',
+      'Открытая обвязка для программирования с терминальным, десктопным и веб-интерфейсом. Она подключает множество провайдеров моделей и настраивается через <code>opencode.json(c)</code>, правила разрешений, агентов и MCP-серверы.',
   },
   {
     id: 'slash-command',
-    term: 'Slash command',
-    category: 'Harnesses',
+    term: 'Слэш-команда',
+    category: 'Обвязки',
     definition:
-      'A command typed inside an interactive agent session, such as <code>/model</code> or <code>/approvals</code> in Codex CLI. Slash commands are handled by the harness, not by your shell.',
+      'Команда, которую вводят внутри интерактивной сессии агента, например <code>/model</code> или <code>/approvals</code> в Codex CLI. Слэш-команды обрабатывает обвязка, а не ваша оболочка.',
   },
   {
     id: 'sandbox',
-    term: 'Sandbox',
-    category: 'Safety & control',
+    term: 'Песочница',
+    category: 'Безопасность и управление',
     definition:
-      'A restricted execution environment that limits what a command or agent may read, write, or reach over the network. Codex CLI exposes sandbox modes such as <code>read-only</code> and <code>workspace-write</code>.',
+      'Ограниченная среда выполнения, которая ограничивает, что команда или агент могут читать, изменять или достигать по сети. Codex CLI показывает режимы песочницы, такие как <code>read-only</code> и <code>workspace-write</code>.',
   },
   {
     id: 'approval-policy',
-    term: 'Approval policy',
-    category: 'Safety & control',
+    term: 'Политика подтверждений',
+    category: 'Безопасность и управление',
     definition:
-      'The rule that decides when a harness must stop and ask a human before running a command, editing a file, or requesting more access. Codex CLI lets you adjust it in-session with <code>/approvals</code>.',
+      'Правило, которое решает, когда обвязка должна остановиться и спросить человека перед запуском команды, изменением файла или получением нового доступа. Codex CLI позволяет менять её во время сессии через <code>/approvals</code>.',
   },
   {
     id: 'full-auto',
-    term: 'Full-auto',
-    category: 'Safety & control',
+    term: 'Полный авто-режим',
+    category: 'Безопасность и управление',
     definition:
-      'Running an agent with few or no approval prompts. It is faster, but it concentrates risk: a mistaken command or prompt-injected instruction can land before you review it. Treat it as a deliberate risk setting, not a badge of honour.',
+      'Запуск агента с малым числом подтверждений или без них. Это быстрее, но концентрирует риск: ошибочная команда или внедрённая инструкция может выполниться до вашей проверки. Считайте это осознанным выбором риска, а не знаком почёта.',
   },
   {
     id: 'permission-rules',
-    term: 'Permission rules',
-    category: 'Safety & control',
+    term: 'Правила разрешений',
+    category: 'Безопасность и управление',
     definition:
-      'OpenCode\'s <code>allow</code>, <code>ask</code>, and <code>deny</code> rules for tools and commands, matched against resources. They let you decide per action whether the agent may proceed, must check with you, or is blocked.',
+      'Правила OpenCode <code>allow</code>, <code>ask</code> и <code>deny</code> для инструментов и команд, сопоставленные с ресурсами. Они позволяют решать для каждого действия: агент может продолжить, должен спросить вас или заблокирован.',
   },
   {
     id: 'agents-md',
     term: 'AGENTS.md',
-    category: 'Context & config',
+    category: 'Контекст и конфигурация',
     definition:
-      'A Markdown instruction file that gives coding agents durable project context: commands, architecture, conventions, and boundaries. Both Codex CLI and OpenCode read it, though their loading rules differ.',
+      'Файл инструкций Markdown, который передаёт агентам долговременный контекст проекта: команды, архитектуру, соглашения и границы. Codex CLI и OpenCode читают его, хотя правила загрузки различаются.',
   },
   {
     id: 'config-toml',
     term: 'config.toml',
-    category: 'Context & config',
+    category: 'Контекст и конфигурация',
     definition:
-      'Codex CLI\'s configuration file, usually at <code>~/.codex/config.toml</code>. It stores defaults such as approval policy, sandbox mode, and model-provider settings without cluttering every prompt.',
+      'Файл конфигурации Codex CLI, обычно <code>~/.codex/config.toml</code>. Он хранит значения по умолчанию: политику подтверждений, режим песочницы и настройки провайдера модели, не загромождая каждый промпт.',
   },
   {
     id: 'opencode-json',
     term: 'opencode.json(c)',
-    category: 'Context & config',
+    category: 'Контекст и конфигурация',
     definition:
-      'OpenCode\'s configuration file. It can live in a project or a user-level config directory and holds model, provider, permission, agent, command, and MCP settings.',
+      'Файл конфигурации OpenCode. Он может находиться в проекте или в пользовательском каталоге конфигурации и хранит настройки моделей, провайдеров, разрешений, агентов, команд и MCP.',
   },
   {
     id: 'mcp',
     term: 'MCP',
-    category: 'Context & config',
+    category: 'Контекст и конфигурация',
     definition:
-      'Model Context Protocol: an open standard that lets an AI application connect to servers exposing tools, resources, prompts, and instructions. Both Codex CLI and OpenCode can use MCP servers; add only those you trust.',
+      'Протокол контекста модели — открытый стандарт, который позволяет ИИ-приложению подключаться к серверам с инструментами, ресурсами, промптами и инструкциями. Codex CLI и OpenCode могут использовать MCP-серверы; добавляйте только те, которым доверяете.',
   },
   {
     id: 'context-window',
-    term: 'Context window',
-    category: 'Context & config',
+    term: 'Окно контекста',
+    category: 'Контекст и конфигурация',
     definition:
-      'The maximum amount of text and tool output a model can consider at one time. Bigger is not automatically better: irrelevant files and noisy command output waste context and attention.',
+      'Максимальный объём текста и выводов инструментов, который модель может учитывать одновременно. Больше не всегда значит лучше: нерелевантные файлы и шумный вывод команд тратят контекст и внимание.',
   },
   {
     id: 'model',
-    term: 'Model',
-    category: 'Models & providers',
+    term: 'Модель',
+    category: 'Модели и провайдеры',
     definition:
-      'The trained system that predicts text and tool calls. A model can reason about code, but it cannot edit your repository or run a command without a harness and its tools.',
+      'Обученная система, которая предсказывает текст и вызовы инструментов. Модель может рассуждать о коде, но не может изменять репозиторий или запускать команды без обвязки и её инструментов.',
   },
   {
     id: 'provider',
-    term: 'Provider',
-    category: 'Models & providers',
+    term: 'Провайдер',
+    category: 'Модели и провайдеры',
     definition:
-      'The company or service that serves a model through an API and handles accounts, billing, and rate limits. OpenAI is Codex CLI\'s default provider; OpenCode supports many providers and custom endpoints.',
+      'Компания или сервис, который предоставляет модель через API и управляет аккаунтами, оплатой и лимитами запросов. OpenAI — провайдер по умолчанию для Codex CLI; OpenCode поддерживает многих провайдеров и пользовательские API-шлюзы.',
   },
   {
     id: 'local-model',
-    term: 'Local model',
-    category: 'Models & providers',
+    term: 'Локальная модель',
+    category: 'Модели и провайдеры',
     definition:
-      'A model that runs on your own hardware, often through a runtime such as Ollama, LM Studio, or vLLM. OpenCode discovers these runtimes directly; Codex CLI would need a custom OpenAI-compatible setup.',
+      'Модель, которая запускается на вашем оборудовании, часто через среду выполнения вроде Ollama, LM Studio или vLLM. OpenCode обнаруживает эти среды выполнения напрямую; Codex CLI потребует пользовательскую OpenAI-совместимую настройку.',
   },
   {
     id: 'openai-compatible-endpoint',
-    term: 'OpenAI-compatible endpoint',
-    category: 'Models & providers',
+    term: 'OpenAI-совместимый API-шлюз',
+    category: 'Модели и провайдеры',
     definition:
-      'An HTTP API that mimics OpenAI\'s request and response format so OpenAI-oriented tools can talk to it. Non-OpenAI models can be reached through such a gateway, but compatibility is not guaranteed for every feature.',
+      'HTTP API, который имитирует формат запросов и ответов OpenAI, чтобы инструменты, ориентированные на OpenAI, могли с ним общаться. Модели других поставщиков можно подключить через такой шлюз, но совместимость не гарантирует каждую возможность.',
   },
   {
     id: 'deepseek-v4-1-flash',
     term: 'DeepSeek V4.1 Flash',
-    category: 'Models & providers',
+    category: 'Модели и провайдеры',
     definition:
-      'A DeepSeek model often considered as a lower-cost alternative to OpenAI models. As of writing, Codex CLI does not offer it out of the box; using it requires an OpenAI-compatible endpoint setup. OpenCode can add it as a custom provider more directly.',
+      'Модель DeepSeek, которую часто рассматривают как альтернативу моделям OpenAI с более низкой стоимостью. На момент написания Codex CLI не предлагает её из коробки; для использования нужна настройка OpenAI-совместимого API-шлюза. OpenCode позволяет добавить её как пользовательского провайдера более напрямую.',
   },
 ];
