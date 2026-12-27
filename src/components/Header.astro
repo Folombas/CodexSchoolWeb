@@ -1,0 +1,371 @@
+---
+import Brand from './Brand.astro';
+import ThemeToggle from './ThemeToggle.vue';
+import { NAV_LINKS, href, isCurrent } from '../lib/site';
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="site-header" data-site-header>
+  <div class="cs-shell site-header__inner">
+    <Brand href="/" />
+
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <ul class="desktop-nav__list">
+        {
+          NAV_LINKS.map((link) => {
+            const active = isCurrent(currentPath, link.href);
+            return (
+              <li>
+                <a
+                  class:list={['desktop-nav__link', { 'is-active': active }]}
+                  href={href(link.href)}
+                  aria-current={active ? 'page' : undefined}
+                >
+                  {link.label}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="btn btn-filled btn-sm site-header__cta" href={href('/school/')}>
+        Start learning
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6"></path>
+        </svg>
+      </a>
+
+      <ThemeToggle client:load />
+
+      <details class="mobile-menu" data-mobile-menu>
+        <summary class="mobile-menu__trigger" aria-label="Open navigation menu">
+          <svg class="mobile-menu__icon mobile-menu__icon--open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+          <svg class="mobile-menu__icon mobile-menu__icon--close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18"></path>
+          </svg>
+        </summary>
+
+        <nav class="mobile-menu__panel" aria-label="Mobile navigation">
+          <p class="mobile-menu__eyebrow">Explore CodexSchool</p>
+          <ul class="mobile-menu__list">
+            {
+              NAV_LINKS.map((link, index) => {
+                const active = isCurrent(currentPath, link.href);
+                return (
+                  <li>
+                    <a
+                      class:list={['mobile-menu__link', { 'is-active': active }]}
+                      href={href(link.href)}
+                      aria-current={active ? 'page' : undefined}
+                    >
+                      <span class="mobile-menu__index">{String(index + 1).padStart(2, '0')}</span>
+                      <span>{link.label}</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14M13 6l6 6-6 6"></path>
+                      </svg>
+                    </a>
+                  </li>
+                );
+              })
+            }
+          </ul>
+          <a class="btn btn-filled mobile-menu__cta" href={href('/school/')}>
+            Start learning
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const menu = document.querySelector<HTMLDetailsElement>('[data-mobile-menu]');
+
+  if (header) {
+    const updateHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+  }
+
+  if (menu) {
+    const closeMenu = () => menu.removeAttribute('open');
+    menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+
+    document.addEventListener('click', (event) => {
+      if (menu.open && !menu.contains(event.target as Node)) closeMenu();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        closeMenu();
+        menu.querySelector<HTMLElement>('summary')?.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    min-height: var(--cs-header-height);
+    background: color-mix(in srgb, var(--md-sys-color-surface) 82%, transparent);
+    border-bottom: 1px solid transparent;
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    transition:
+      background-color 0.3s var(--cs-ease),
+      border-color 0.3s var(--cs-ease),
+      box-shadow 0.3s var(--cs-ease);
+  }
+
+  .site-header.is-scrolled {
+    background: color-mix(in srgb, var(--md-sys-color-surface) 92%, transparent);
+    border-bottom-color: var(--md-sys-color-outline-variant);
+    box-shadow: 0 8px 28px color-mix(in srgb, var(--md-sys-color-scrim) 7%, transparent);
+  }
+
+  .site-header__inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: var(--cs-header-height);
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+
+  .desktop-nav__list {
+    display: flex;
+    align-items: center;
+    gap: 0.12rem;
+    list-style: none;
+  }
+
+  .desktop-nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 0.82rem;
+    border-radius: 9999px;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.9rem;
+    font-weight: 550;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s var(--cs-ease),
+      color 0.2s var(--cs-ease);
+  }
+
+  .desktop-nav__link:hover {
+    background: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .desktop-nav__link.is-active {
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    font-weight: 650;
+  }
+
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: none;
+  }
+
+  .site-header__cta {
+    display: none;
+  }
+
+  /* ---------- Mobile disclosure menu ---------- */
+
+  .mobile-menu {
+    position: static;
+  }
+
+  .mobile-menu__trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 9999px;
+    background: var(--md-sys-color-surface-container-low);
+    color: var(--md-sys-color-on-surface);
+    cursor: pointer;
+    list-style: none;
+    transition:
+      background-color 0.22s var(--cs-ease),
+      border-color 0.22s var(--cs-ease);
+  }
+
+  .mobile-menu__trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-menu__trigger:hover {
+    background: var(--md-sys-color-surface-container-high);
+    border-color: var(--md-sys-color-outline);
+  }
+
+  .mobile-menu__icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .mobile-menu__icon--close {
+    display: none;
+  }
+
+  .mobile-menu[open] .mobile-menu__icon--open {
+    display: none;
+  }
+
+  .mobile-menu[open] .mobile-menu__icon--close {
+    display: block;
+  }
+
+  .mobile-menu[open] .mobile-menu__trigger {
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+    border-color: transparent;
+  }
+
+  .mobile-menu__panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: clamp(1rem, 4vw, 2rem);
+    left: clamp(1rem, 4vw, 2rem);
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    max-height: calc(100dvh - var(--cs-header-height) - 24px);
+    padding: 1rem;
+    overflow-y: auto;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-large);
+    background: var(--md-sys-color-surface-container-lowest);
+    box-shadow: var(--md-sys-elevation-3);
+    transform-origin: top center;
+    animation: menu-in 0.22s var(--cs-ease);
+  }
+
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .mobile-menu__eyebrow {
+    padding: 0.35rem 0.75rem 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .mobile-menu__list {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+  }
+
+  .mobile-menu__link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 52px;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--md-sys-shape-medium);
+    color: var(--md-sys-color-on-surface);
+    font-size: 1rem;
+    font-weight: 550;
+    text-decoration: none;
+    transition: background-color 0.2s var(--cs-ease);
+  }
+
+  .mobile-menu__link:hover {
+    background: var(--md-sys-color-surface-container-high);
+  }
+
+  .mobile-menu__link.is-active {
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    font-weight: 650;
+  }
+
+  .mobile-menu__index {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .mobile-menu__link.is-active .mobile-menu__index {
+    color: var(--md-sys-color-on-primary-container);
+  }
+
+  .mobile-menu__link svg {
+    width: 18px;
+    height: 18px;
+    margin-left: auto;
+    opacity: 0.6;
+  }
+
+  .mobile-menu__cta {
+    width: 100%;
+    margin-top: 0.4rem;
+  }
+
+  @media (min-width: 640px) {
+    .site-header__cta {
+      display: inline-flex;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .desktop-nav {
+      display: block;
+    }
+
+    .mobile-menu {
+      display: none;
+    }
+
+    .site-header__actions {
+      gap: 0.65rem;
+    }
+  }
+
+  @media (min-width: 1140px) {
+    .desktop-nav__link {
+      padding-inline: 0.95rem;
+    }
+  }
+</style>

@@ -1,0 +1,233 @@
+---
+import Brand from './Brand.astro';
+import { NAV_LINKS, SITE, href } from '../lib/site';
+
+const year = new Date().getFullYear();
+const explore = NAV_LINKS.filter((link) => link.href !== '/');
+const externalLinks = [
+  {
+    label: 'OpenAI Codex docs',
+    href: 'https://developers.openai.com/codex',
+    note: 'Official documentation',
+  },
+  {
+    label: 'OpenCode docs',
+    href: 'https://opencode.ai/docs/',
+    note: 'Official documentation',
+  },
+];
+---
+
+<footer class="site-footer">
+  <div class="cs-shell">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <Brand href="/" />
+        <p class="site-footer__blurb">
+          A practical, independent school for working with AI coding harnesses.
+          Start with Codex CLI, compare it with OpenCode, and learn to direct
+          agents with clear context, permissions, and evidence.
+        </p>
+        <div class="site-footer__badges" aria-label="Project facts">
+          <span class="chip">Astro</span>
+          <span class="chip">Tailwind v4</span>
+          <span class="chip">Vue islands</span>
+        </div>
+      </div>
+
+      <nav class="site-footer__col" aria-label="Explore CodexSchool">
+        <h2 class="site-footer__heading">Explore</h2>
+        <ul class="site-footer__list">
+          {
+            explore.map((link) => (
+              <li>
+                <a class="site-footer__link" href={href(link.href)}>
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">Primary sources</h2>
+        <ul class="site-footer__list">
+          {
+            externalLinks.map((link) => (
+              <li>
+                <a
+                  class="site-footer__link site-footer__link--external"
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>{link.label}</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7M9 7h8v8"></path>
+                  </svg>
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a
+              class="site-footer__link site-footer__link--external"
+              href={SITE.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Source on GitHub</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M9 7h8v8"></path>
+              </svg>
+            </a>
+          </li>
+        </ul>
+        <p class="site-footer__note">
+          Tool details change quickly. Verify model names, flags, and pricing
+          in official documentation before relying on them.
+        </p>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p>© {year} CodexSchool. Independent learning project — not affiliated with OpenAI or OpenCode.</p>
+      <p class="site-footer__built">
+        Built with Astro, Tailwind CSS &amp; Vue.
+        <a href="#main-content" class="site-footer__top-link">Back to top ↑</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: clamp(3rem, 7vw, 6rem);
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+    background:
+      linear-gradient(180deg, transparent, color-mix(in srgb, var(--md-sys-color-surface-container) 55%, transparent));
+  }
+
+  .site-footer__top {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    padding-block: clamp(2.5rem, 5vw, 4rem) 2.25rem;
+  }
+
+  .site-footer__brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .site-footer__blurb {
+    max-width: 44ch;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .site-footer__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .site-footer__heading {
+    margin-bottom: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .site-footer__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    list-style: none;
+  }
+
+  .site-footer__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 48px;
+    color: var(--md-sys-color-on-surface);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s var(--cs-ease);
+  }
+
+  .site-footer__link:hover {
+    color: var(--md-sys-color-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .site-footer__link svg {
+    width: 15px;
+    height: 15px;
+    opacity: 0.75;
+  }
+
+  .site-footer__note {
+    max-width: 34ch;
+    margin-top: 0.75rem;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.82rem;
+    line-height: 1.65;
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-block: 1.35rem 1.75rem;
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+
+  .site-footer__built {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .site-footer__top-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    font-weight: 600;
+    color: var(--md-sys-color-primary);
+    text-decoration: none;
+  }
+
+  .site-footer__top-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  @media (min-width: 700px) {
+    .site-footer__top {
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.8fr) minmax(0, 1.1fr);
+      gap: 2rem;
+    }
+
+    .site-footer__bottom {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+  }
+</style>
