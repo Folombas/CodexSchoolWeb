@@ -1,0 +1,160 @@
+---
+interface Props {
+  kind?: 'note' | 'tip' | 'warning' | 'danger';
+  title?: string;
+  class?: string;
+}
+
+const { kind = 'note', title, class: className = '' } = Astro.props;
+
+const defaultTitles: Record<string, string> = {
+  note: 'Good to know',
+  tip: 'Try this',
+  warning: 'Watch out',
+  danger: 'Risk',
+};
+
+const heading = title ?? defaultTitles[kind];
+const role = kind === 'warning' || kind === 'danger' ? 'note' : undefined;
+---
+
+<aside class:list={['callout', `callout--${kind}`, className]} data-kind={kind} role={role}>
+  <span class="callout__icon" aria-hidden="true">
+    {
+      kind === 'tip' ? (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.5 1.1 2.4V17h5v-.8c0-.9.4-1.8 1.1-2.4A6 6 0 0 0 12 3Z" />
+        </svg>
+      ) : kind === 'warning' ? (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.3 4.2 2.7 17.4A2 2 0 0 0 4.4 20.4h15.2a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0Z" />
+          <path d="M12 9v4.5M12 17h.01" />
+        </svg>
+      ) : kind === 'danger' ? (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3 3.5 7v5.4c0 4.3 3.5 7.4 8.5 8.6 5-1.2 8.5-4.3 8.5-8.6V7L12 3Z" />
+          <path d="M12 8.5v4.5M12 16.2h.01" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v5M12 8h.01" />
+        </svg>
+      )
+    }
+  </span>
+
+  <div class="callout__content">
+    <p class="callout__title">{heading}</p>
+    <div class="callout__body">
+      <slot />
+    </div>
+  </div>
+</aside>
+
+<style>
+  .callout {
+    --callout-accent: var(--md-sys-color-primary);
+    --callout-bg: color-mix(in srgb, var(--md-sys-color-primary-container) 32%, var(--md-sys-color-surface-container-low));
+    --callout-icon-bg: var(--md-sys-color-primary-container);
+    --callout-icon-fg: var(--md-sys-color-on-primary-container);
+    --callout-title: var(--md-sys-color-primary);
+
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 1.05rem 1.2rem;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-left: 4px solid var(--callout-accent);
+    border-radius: var(--md-sys-shape-medium);
+    background: var(--callout-bg);
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .callout--tip {
+    --callout-accent: var(--md-sys-color-primary);
+    --callout-bg: color-mix(in srgb, var(--md-sys-color-primary-container) 48%, var(--md-sys-color-surface-container-low));
+  }
+
+  .callout--warning {
+    --callout-accent: var(--md-sys-color-tertiary);
+    --callout-bg: color-mix(in srgb, var(--md-sys-color-tertiary-container) 42%, var(--md-sys-color-surface-container-low));
+    --callout-icon-bg: var(--md-sys-color-tertiary-container);
+    --callout-icon-fg: var(--md-sys-color-on-tertiary-container);
+    --callout-title: var(--md-sys-color-tertiary);
+  }
+
+  .callout--danger {
+    --callout-accent: var(--md-sys-color-error);
+    --callout-bg: color-mix(in srgb, var(--md-sys-color-error-container) 42%, var(--md-sys-color-surface-container-low));
+    --callout-icon-bg: var(--md-sys-color-error-container);
+    --callout-icon-fg: var(--md-sys-color-on-error-container);
+    --callout-title: var(--md-sys-color-error);
+  }
+
+  .callout__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex: none;
+    border-radius: 12px;
+    background: var(--callout-icon-bg);
+    color: var(--callout-icon-fg);
+  }
+
+  .callout__icon svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .callout__content {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .callout__title {
+    margin: 0.2rem 0 0.2rem;
+    font-family: var(--font-display);
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: var(--callout-title);
+  }
+
+  .callout__body {
+    color: var(--md-sys-color-on-surface);
+    font-size: 0.94rem;
+    line-height: 1.68;
+  }
+
+  .callout__body :global(p) {
+    margin: 0;
+  }
+
+  .callout__body :global(p + p) {
+    margin-top: 0.55rem;
+  }
+
+  .callout__body :global(ul) {
+    margin: 0.4rem 0 0;
+    padding-left: 1.1rem;
+    list-style: disc;
+  }
+
+  .callout__body :global(li + li) {
+    margin-top: 0.25rem;
+  }
+
+  .callout__body :global(strong) {
+    font-weight: 650;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .callout__body :global(a) {
+    font-weight: 600;
+    text-underline-offset: 0.2em;
+  }
+</style>

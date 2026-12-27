@@ -1,0 +1,326 @@
+---
+import { COMPARISON_UPDATED, comparisonRows } from '../data/comparison.js';
+
+interface Props {
+  rows?: typeof comparisonRows;
+  updated?: string;
+}
+
+const { rows = comparisonRows, updated = COMPARISON_UPDATED } = Astro.props;
+---
+
+<div class="comparison" data-reveal>
+  <div class="comparison__bar">
+    <p class="comparison__hint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4" />
+      </svg>
+      Swipe or scroll sideways to compare every criterion.
+    </p>
+    <p class="comparison__updated">
+      <span class="comparison__updated-dot" aria-hidden="true"></span>
+      Reviewed {updated} · verify before you decide
+    </p>
+  </div>
+
+  <div
+    class="comparison__scroller"
+    role="region"
+    aria-label={`Codex CLI and OpenCode compared across ${rows.length} criteria`}
+    tabindex="0"
+  >
+    <table class="comparison__table">
+      <caption class="sr-only">
+        Comparison of Codex CLI and OpenCode across {rows.length} criteria, reviewed {updated}.
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col" class="comparison__criterion comparison__criterion--head">Criterion</th>
+          <th scope="col" class="comparison__head comparison__head--codex">
+            <span class="comparison__brand">
+              <span class="comparison__brand-mark comparison__brand-mark--codex" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m7 8 4 4-4 4M13 16h4" />
+                </svg>
+              </span>
+              <span class="comparison__brand-text">
+                <span class="comparison__brand-name">Codex CLI</span>
+                <span class="comparison__brand-sub">OpenAI</span>
+              </span>
+            </span>
+          </th>
+          <th scope="col" class="comparison__head comparison__head--opencode">
+            <span class="comparison__brand">
+              <span class="comparison__brand-mark comparison__brand-mark--opencode" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 6 3 12l5 6M16 6l5 6-5 6M13.5 5l-3 14" />
+                </svg>
+              </span>
+              <span class="comparison__brand-text">
+                <span class="comparison__brand-name">OpenCode</span>
+                <span class="comparison__brand-sub">Open source</span>
+              </span>
+            </span>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((row) => (
+            <tr>
+              <th scope="row" class="comparison__criterion">
+                {row.criterion}
+              </th>
+              <td class="comparison__cell comparison__cell--codex">
+                <Fragment set:html={row.codex} />
+              </td>
+              <td class="comparison__cell comparison__cell--opencode">
+                <Fragment set:html={row.opencode} />
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<style>
+  .comparison {
+    overflow: hidden;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-large);
+    background: var(--md-sys-color-surface-container-lowest);
+    box-shadow: var(--md-sys-elevation-1);
+  }
+
+  .comparison__bar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.9rem 1.15rem;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    background: var(--md-sys-color-surface-container-low);
+  }
+
+  .comparison__hint,
+  .comparison__updated {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .comparison__hint svg {
+    width: 17px;
+    height: 17px;
+    flex: none;
+    color: var(--md-sys-color-primary);
+  }
+
+  .comparison__updated {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .comparison__updated-dot {
+    width: 7px;
+    height: 7px;
+    flex: none;
+    border-radius: 9999px;
+    background: var(--md-sys-color-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-sys-color-primary) 18%, transparent);
+  }
+
+  .comparison__scroller {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--md-sys-color-outline) var(--md-sys-color-surface-container);
+  }
+
+  .comparison__scroller:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .comparison__table {
+    width: 100%;
+    min-width: 880px;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+    text-align: left;
+  }
+
+  .comparison__head,
+  .comparison__cell,
+  .comparison__criterion {
+    padding: 1.05rem 1.25rem;
+    vertical-align: top;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  }
+
+  .comparison__table tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  /* Header */
+  .comparison__table thead th {
+    background: var(--md-sys-color-surface-container-high);
+    border-bottom: 1px solid var(--md-sys-color-outline);
+    vertical-align: middle;
+  }
+
+  .comparison__criterion--head {
+    width: 174px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .comparison__head--codex {
+    width: calc((100% - 174px) / 2);
+  }
+
+  .comparison__head--opencode {
+    width: calc((100% - 174px) / 2);
+  }
+
+  .comparison__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .comparison__brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: 12px;
+  }
+
+  .comparison__brand-mark svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .comparison__brand-mark--codex {
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+  }
+
+  .comparison__brand-mark--opencode {
+    background: var(--md-sys-color-tertiary-container);
+    color: var(--md-sys-color-on-tertiary-container);
+  }
+
+  .comparison__brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.05rem;
+    min-width: 0;
+  }
+
+  .comparison__brand-name {
+    font-family: var(--font-display);
+    font-size: 0.96rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .comparison__brand-sub {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  /* Criterion column (sticky on horizontal scroll) */
+  .comparison__criterion {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 174px;
+    background: var(--md-sys-color-surface-container-low);
+    color: var(--md-sys-color-on-surface);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 650;
+    line-height: 1.4;
+    box-shadow: 1px 0 0 var(--md-sys-color-outline-variant);
+  }
+
+  .comparison__criterion--head {
+    z-index: 2;
+    background: var(--md-sys-color-surface-container-high);
+    box-shadow: 1px 0 0 var(--md-sys-color-outline);
+  }
+
+  .comparison__cell {
+    color: var(--md-sys-color-on-surface);
+    font-size: 0.9rem;
+    line-height: 1.67;
+  }
+
+  .comparison__cell--codex {
+    background: color-mix(in srgb, var(--md-sys-color-primary) 3.5%, var(--md-sys-color-surface-container-lowest));
+  }
+
+  .comparison__cell--opencode {
+    background: color-mix(in srgb, var(--md-sys-color-tertiary) 4.5%, var(--md-sys-color-surface-container-lowest));
+  }
+
+  .comparison__cell :global(code) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 0.82em;
+  }
+
+  .comparison__table tbody tr {
+    transition: background-color 0.18s var(--cs-ease);
+  }
+
+  .comparison__table tbody tr:hover .comparison__cell--codex {
+    background: color-mix(in srgb, var(--md-sys-color-primary) 7%, var(--md-sys-color-surface-container-lowest));
+  }
+
+  .comparison__table tbody tr:hover .comparison__cell--opencode {
+    background: color-mix(in srgb, var(--md-sys-color-tertiary) 8%, var(--md-sys-color-surface-container-lowest));
+  }
+
+  .comparison__table tbody tr:hover .comparison__criterion {
+    background: var(--md-sys-color-surface-container);
+  }
+
+  @media (min-width: 760px) {
+    .comparison__bar {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.95rem 1.35rem;
+    }
+
+    .comparison__cell,
+    .comparison__head,
+    .comparison__criterion {
+      padding: 1.15rem 1.4rem;
+    }
+  }
+</style>
