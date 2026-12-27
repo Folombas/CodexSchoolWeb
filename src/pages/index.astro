@@ -1,18 +1,1727 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Callout from '../components/Callout.astro';
+import { href } from '../lib/site';
+import { modules } from '../data/modules.js';
+import { comparisonRows } from '../data/comparison.js';
+import { glossaryTerms } from '../data/glossary.js';
+import { faqItems } from '../data/faq.js';
+
+const pad = (value: number) => String(value).padStart(2, '0');
+
+const stats = [
+  { value: pad(modules.length), label: 'modules' },
+  { value: pad(comparisonRows.length), label: 'comparison criteria' },
+  { value: pad(glossaryTerms.length), label: 'glossary terms' },
+  { value: pad(faqItems.length), label: 'straight answers' },
+];
+
+const linkCards = [
+  {
+    number: '01',
+    eyebrow: 'Install',
+    title: 'Codex CLI on Linux Mint',
+    description:
+      'Go from a bare terminal to a signed-in coding agent in eight checkpoints — copyable commands, safe defaults, and a first task that cannot break anything.',
+    href: '/install/',
+    icon: 'terminal',
+    accent: 'primary',
+    meta: '8 steps · Linux Mint',
+  },
+  {
+    number: '02',
+    eyebrow: 'Compare',
+    title: 'Codex CLI vs OpenCode',
+    description:
+      'A criterion-by-criterion table, honest strengths and weaknesses, and a decision guide that respects both harnesses instead of picking a winner for you.',
+    href: '/compare/',
+    icon: 'scale',
+    accent: 'secondary',
+    meta: `${comparisonRows.length} criteria · side by side`,
+  },
+  {
+    number: '03',
+    eyebrow: 'School',
+    title: 'Six-module learning plan',
+    description:
+      'Approvals, sandbox, AGENTS.md, MCP, real agent scenarios, and a head-to-head lab. Every module ends with homework and an artifact you keep.',
+    href: '/school/',
+    icon: 'cap',
+    accent: 'tertiary',
+    meta: `${pad(modules.length)} modules · labs + homework`,
+  },
+  {
+    number: '04',
+    eyebrow: 'Reference',
+    title: 'Glossary & FAQ',
+    description:
+      'Plain-language definitions for harness, MCP, sandbox, AGENTS.md and more — plus direct answers to the questions people actually ask.',
+    href: '/glossary/',
+    icon: 'book',
+    accent: 'high',
+    meta: `${glossaryTerms.length} terms · ${faqItems.length} FAQs`,
+  },
+];
+
+const outcomes = [
+  {
+    title: 'Speak the language',
+    text: 'Explain what a harness does, why a model alone is not an agent, and where approvals, sandbox, and context fit.',
+  },
+  {
+    title: 'Install with intent',
+    text: 'Get Codex CLI running on Linux Mint and understand what each default in your setup is protecting.',
+  },
+  {
+    title: 'Write better context',
+    text: 'Turn repository conventions and guardrails into an AGENTS.md an agent can actually follow.',
+  },
+  {
+    title: 'Choose with evidence',
+    text: 'Score Codex CLI and OpenCode on your own work instead of repeating someone else’s hot take.',
+  },
+];
 ---
 
 <Layout>
-  <section class="cs-section">
+  <!-- ============================== HERO ============================== -->
+  <section class="home-hero" aria-labelledby="hero-title">
+    <div class="home-hero__mesh line-grid" aria-hidden="true"></div>
+    <div class="cs-shell home-hero__inner">
+      <div class="home-hero__copy">
+        <p class="eyebrow">Independent field guide · AI coding harnesses</p>
+
+        <h1 id="hero-title" class="display-1 home-hero__title">
+          <span class="home-hero__line">
+            <span class="home-hero__brand">CodexSchool</span>
+            <span class="home-hero__dash">—</span>
+          </span>
+          <span class="home-hero__line">from <span class="home-hero__mark">meat proxy</span></span>
+          <span class="home-hero__line">to <span class="home-hero__accent">AI engineer.</span></span>
+        </h1>
+
+        <p class="lead home-hero__lead">
+          Learn AI coding harnesses the practical way. Install Codex CLI on Linux
+          Mint, compare it with OpenCode, and build the habits that turn a
+          copy-paste assistant into a tool you can actually direct.
+        </p>
+
+        <div class="home-hero__actions">
+          <a class="btn btn-filled btn-lg" href={href('/school/')}>
+            Start the learning path
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+          <a class="btn btn-outlined btn-lg" href={href('/install/')}>
+            Install Codex CLI
+          </a>
+        </div>
+
+        <ul class="home-hero__topics" aria-label="Topics covered">
+          <li class="chip">Codex CLI</li>
+          <li class="chip">OpenCode</li>
+          <li class="chip">Linux Mint</li>
+          <li class="chip">DeepSeek: honest answer</li>
+        </ul>
+
+        <dl class="home-hero__stats" aria-label="CodexSchool at a glance">
+          {
+            stats.map((stat) => (
+              <div class="home-stat">
+                <dt class="home-stat__label">{stat.label}</dt>
+                <dd class="home-stat__value">{stat.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <div class="home-hero__visual">
+        <div class="hero-stage">
+          <div class="hero-stage__glow" aria-hidden="true"></div>
+
+          <div
+            class="hero-console glass-panel"
+            role="img"
+            aria-label="Diagram of a coding harness: you set intent and boundaries; the harness, Codex CLI or OpenCode, manages context, tools and guardrails; the model reasons and proposes tool calls, and the harness decides what actually runs."
+          >
+            <div class="hero-console__bar">
+              <span class="hero-console__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="hero-console__file">harness_map.sh</span>
+              <span class="hero-console__status">
+                <span class="hero-console__pulse animate-pulse-dot"></span>
+                session live
+              </span>
+            </div>
+
+            <div class="hero-console__body">
+              <div class="flow-node">
+                <span class="flow-node__tag">01 · You</span>
+                <p class="flow-node__title">Set intent &amp; boundaries</p>
+                <p class="flow-node__text">A clear brief, an approval policy, a definition of done.</p>
+              </div>
+
+              <div class="flow-link">
+                <span class="flow-link__line"></span>
+                <span class="flow-link__label">directs</span>
+              </div>
+
+              <div class="flow-node flow-node--active">
+                <span class="flow-node__tag">02 · Harness</span>
+                <p class="flow-node__title">Codex CLI <span>/</span> OpenCode</p>
+                <div class="flow-node__chips">
+                  <span>context</span>
+                  <span>tools</span>
+                  <span>guardrails</span>
+                </div>
+              </div>
+
+              <div class="flow-link">
+                <span class="flow-link__line"></span>
+                <span class="flow-link__label">calls</span>
+              </div>
+
+              <div class="flow-node">
+                <span class="flow-node__tag">03 · Model</span>
+                <p class="flow-node__title">Reasons &amp; proposes tool calls</p>
+                <p class="flow-node__text">It never touches your repository on its own.</p>
+              </div>
+            </div>
+
+            <div class="hero-console__foot">
+              <span class="hero-console__prompt">$</span>
+              approval: ask
+              <span class="caret"></span>
+            </div>
+          </div>
+
+          <div class="hero-note hero-note--agents glass-panel animate-float" aria-hidden="true">
+            <span class="hero-note__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"></path>
+                <path d="M14 3v5h5M9 13h6M9 17h4"></path>
+              </svg>
+            </span>
+            <span class="hero-note__copy">
+              <span class="hero-note__kicker">AGENTS.md</span>
+              <span class="hero-note__text">durable project context</span>
+            </span>
+          </div>
+
+          <div class="hero-note hero-note--sandbox glass-panel" aria-hidden="true">
+            <span class="hero-note__icon hero-note__icon--tone">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3 4.5 6.5v5.2c0 4.1 3.2 6.9 7.5 8.3 4.3-1.4 7.5-4.2 7.5-8.3V6.5L12 3Z"></path>
+                <path d="m8.8 12 2.2 2.2 4.2-4.4"></path>
+              </svg>
+            </span>
+            <span class="hero-note__copy">
+              <span class="hero-note__kicker">sandbox</span>
+              <span class="hero-note__text">bound the blast radius</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== DECODER ============================== -->
+  <section class="cs-section home-decode" aria-labelledby="decode-title">
     <div class="cs-shell">
-      <p class="eyebrow">CodexSchool</p>
-      <h1 class="display-1" style="margin-top: 1rem; max-width: 18ch;">
-        From meat proxy to AI engineer.
-      </h1>
-      <p class="lead" style="margin-top: 1.25rem; max-width: 60ch;">
-        The design system is ready. Lessons, harness comparisons, and the
-        CodexSchool curriculum land in the next commits.
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">Start here</p>
+        <h2 id="decode-title" class="display-2">Two harnesses. One mental model.</h2>
+        <p class="lead">
+          A model predicts. A harness acts. Codex CLI and OpenCode are both
+          harnesses — programs that put a model to work inside your terminal and
+          your repository.
+        </p>
+      </div>
+
+      <div class="decode-grid">
+        <article class="harness-card harness-card--codex m3-card" data-reveal>
+          <div class="harness-card__head">
+            <span class="icon-tile" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m5 7 5 5-5 5M12 17h7"></path>
+              </svg>
+            </span>
+            <span class="chip chip--primary">OpenAI · Terminal agent</span>
+          </div>
+          <h3 class="display-2 harness-card__title">Codex CLI</h3>
+          <p class="harness-card__text">
+            OpenAI’s coding agent that runs locally in your terminal. You sign
+            in, choose a model, and work inside a session with built-in approval
+            policy and sandbox modes. CodexSchool uses it as the primary harness
+            for learning the craft.
+          </p>
+          <ul class="harness-card__tags" aria-label="Codex CLI concepts">
+            <li><code>@openai/codex</code></li>
+            <li><code>/model</code></li>
+            <li><code>/approvals</code></li>
+            <li><code>config.toml</code></li>
+            <li><code>AGENTS.md</code></li>
+          </ul>
+          <a class="link-arrow harness-card__link" href={href('/install/')}>
+            Install it on Linux Mint
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+        </article>
+
+        <div class="decode-vs" aria-hidden="true"><span>vs</span></div>
+
+        <article class="harness-card harness-card--opencode m3-card" data-reveal style="--reveal-delay: 110ms">
+          <div class="harness-card__head">
+            <span class="icon-tile icon-tile--tertiary" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 6 3 12l5 6M16 6l5 6-5 6M13.5 5l-3 14"></path>
+              </svg>
+            </span>
+            <span class="chip chip--tertiary">Open source · Provider-flexible</span>
+          </div>
+          <h3 class="display-2 harness-card__title">OpenCode</h3>
+          <p class="harness-card__text">
+            An open source coding agent with terminal, desktop, and web
+            interfaces. It connects to many model providers, discovers local
+            runtimes such as Ollama, and gives you detailed permission rules,
+            custom agents, and plugins.
+          </p>
+          <ul class="harness-card__tags" aria-label="OpenCode concepts">
+            <li><code>opencode.json(c)</code></li>
+            <li><code>permissions</code></li>
+            <li><code>local models</code></li>
+            <li><code>MCP</code></li>
+            <li><code>plugins</code></li>
+          </ul>
+          <a class="link-arrow harness-card__link" href={href('/compare/')}>
+            See the full comparison
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+        </article>
+      </div>
+
+      <div class="home-decode__callout" data-reveal>
+        <Callout kind="note" title="The one sentence to remember">
+          <p>
+            The model supplies reasoning. The harness supplies hands, rules, and
+            memory. CodexSchool teaches you to engineer those rules — that is the
+            shift from meat proxy to AI engineer.
+          </p>
+        </Callout>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== ENTRY CARDS ============================== -->
+  <section class="cs-section home-entries" aria-labelledby="entries-title">
+    <div class="cs-shell">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">Four ways in</p>
+        <h2 id="entries-title" class="display-2">Start where you are.</h2>
+        <p class="lead">
+          Need a working install, a straight comparison, or a path to follow?
+          Pick the door that matches the question in your head right now.
+        </p>
+      </div>
+
+      <div class="entries-grid">
+        {
+          linkCards.map((card, index) => (
+            <a
+              class:list={['entry-card m3-card m3-card--interactive', `entry-card--${card.accent}`]}
+              href={href(card.href)}
+              data-reveal
+              style={`--reveal-delay: ${Math.min(index, 3) * 70}ms`}
+            >
+              <div class="entry-card__top">
+                <span class="entry-card__icon" aria-hidden="true">
+                  {card.icon === 'terminal' ? (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="18" height="16" rx="3" />
+                      <path d="m7 9 3 3-3 3M13 15h4" />
+                    </svg>
+                  ) : card.icon === 'scale' ? (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3v18M5 7h14M7 7l-3.2 6.2a3.6 3.6 0 0 0 6.4 0L7 7ZM17 7l-3.2 6.2a3.6 3.6 0 0 0 6.4 0L17 7ZM8 21h8" />
+                    </svg>
+                  ) : card.icon === 'cap' ? (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m2.5 9 9.5-5 9.5 5L12 14 2.5 9Z" />
+                      <path d="M6.5 11.2V16c1.8 1.5 3.6 2.2 5.5 2.2s3.7-.7 5.5-2.2v-4.8M21.5 9v5" />
+                    </svg>
+                  ) : (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21V5.5Z" />
+                      <path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20M8 8h7M8 11.5h5" />
+                    </svg>
+                  )}
+                </span>
+                <span class="entry-card__number" aria-hidden="true">{card.number}</span>
+              </div>
+
+              <p class="entry-card__eyebrow">{card.eyebrow}</p>
+              <h3 class="entry-card__title">{card.title}</h3>
+              <p class="entry-card__desc">{card.description}</p>
+
+              <div class="entry-card__foot">
+                <span class="entry-card__meta">{card.meta}</span>
+                <span class="entry-card__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+
+      <p class="home-entries__more" data-reveal>
+        Looking for a quick answer instead?
+        <a class="link-arrow" href={href('/faq/')}>
+          Jump to the FAQ
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"></path>
+          </svg>
+        </a>
       </p>
     </div>
   </section>
+
+  <!-- ============================== CURRICULUM ============================== -->
+  <section class="cs-section home-learn" aria-labelledby="learn-title">
+    <div class="cs-shell">
+      <div class="learn-grid">
+        <div class="learn-intro" data-reveal>
+          <p class="eyebrow">The curriculum</p>
+          <h2 id="learn-title" class="display-2">What you will learn</h2>
+          <p class="lead learn-intro__lead">
+            Six modules take you from a clean install to an evidence-based
+            harness decision. Every module ends with homework and an artifact
+            you can keep.
+          </p>
+
+          <ul class="outcomes" aria-label="Learning outcomes">
+            {
+              outcomes.map((outcome, index) => (
+                <li class="outcome">
+                  <span class="outcome__num" aria-hidden="true">{pad(index + 1)}</span>
+                  <div class="outcome__copy">
+                    <h3 class="outcome__title">{outcome.title}</h3>
+                    <p class="outcome__text">{outcome.text}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+
+          <a class="btn btn-tonal" href={href('/school/')}>
+            Explore all six modules
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+        </div>
+
+        <div class="roadmap-wrap m3-card" data-reveal style="--reveal-delay: 110ms">
+          <div class="roadmap-wrap__head">
+            <span class="eyebrow eyebrow--plain">The path</span>
+            <span class="roadmap-wrap__meta">{pad(modules.length)} modules · no shortcuts skipped</span>
+          </div>
+          <ol class="roadmap">
+            {
+              modules.map((mod) => (
+                <li>
+                  <a class="roadmap__item" href={`${href('/school/')}#module-${mod.number}`}>
+                    <span class="roadmap__num" aria-hidden="true">{pad(mod.number)}</span>
+                    <span class="roadmap__body">
+                      <span class="roadmap__title">{mod.title}</span>
+                      <span class="roadmap__kicker">{mod.kicker}</span>
+                    </span>
+                    <svg class="roadmap__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+
+      <!-- DeepSeek honesty panel -->
+      <aside class="deepseek-panel m3-card" aria-labelledby="deepseek-title" data-reveal>
+        <div class="deepseek-panel__copy">
+          <p class="eyebrow">Straight answer</p>
+          <h3 id="deepseek-title" class="display-2 deepseek-panel__title">
+            Can Codex use DeepSeek V4.1 Flash?
+          </h3>
+          <p class="deepseek-panel__answer">
+            <strong>Not out of the box.</strong> Codex CLI is built around OpenAI’s
+            models. DeepSeek V4.1 Flash can only be tried through an
+            OpenAI-compatible endpoint — and compatibility, especially tool
+            calling, is not guaranteed.
+          </p>
+          <div class="deepseek-panel__actions">
+            <a class="btn btn-filled" href={`${href('/faq/')}#deepseek-in-codex`}>
+              Read the full answer
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
+            <a class="btn btn-text" href={href('/compare/')}>Compare the harnesses</a>
+          </div>
+        </div>
+
+        <div class="deepseek-panel__diagram" aria-hidden="true">
+          <div class="ds-node">
+            <span class="ds-node__tag">Model</span>
+            <span class="ds-node__name">DeepSeek V4.1 Flash</span>
+          </div>
+          <div class="ds-link">
+            <span class="ds-link__line"></span>
+            <span class="ds-link__label">only via</span>
+          </div>
+          <div class="ds-node ds-node--gate">
+            <span class="ds-node__tag">Bridge</span>
+            <span class="ds-node__name">OpenAI-compatible endpoint</span>
+          </div>
+          <div class="ds-link">
+            <span class="ds-link__line"></span>
+            <span class="ds-link__label">maybe</span>
+          </div>
+          <div class="ds-node ds-node--codex">
+            <span class="ds-node__tag">Harness</span>
+            <span class="ds-node__name">Codex CLI</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============================== FINAL CTA ============================== -->
+  <section class="cs-section cs-section--tight" aria-labelledby="cta-title">
+    <div class="cs-shell">
+      <div class="home-cta" data-reveal>
+        <div class="home-cta__pattern" aria-hidden="true"></div>
+        <div class="home-cta__copy">
+          <p class="home-cta__eyebrow">Ready when you are</p>
+          <h2 id="cta-title" class="display-2 home-cta__title">
+            Stop being the clipboard. Start engineering the loop.
+          </h2>
+          <p class="home-cta__text">
+            Work through Module 1 and finish with your first safe agent session —
+            then bring the same discipline to every harness you try.
+          </p>
+        </div>
+        <div class="home-cta__actions">
+          <a class="btn btn-lg home-cta__primary" href={href('/school/')}>
+            Open the learning path
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+          <a class="btn btn-lg home-cta__ghost" href={href('/install/')}>Install on Linux Mint</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </Layout>
+
+<style>
+  /* ============================== HERO ============================== */
+
+  .home-hero {
+    position: relative;
+    overflow: clip;
+    padding-block: clamp(2.25rem, 5vw, 4.75rem) clamp(2.75rem, 5.5vw, 4.75rem);
+  }
+
+  .home-hero__mesh {
+    position: absolute;
+    inset: -1px 0 auto 0;
+    height: min(780px, 100%);
+    opacity: 0.9;
+    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 62% 28%, #000 10%, transparent 78%);
+    mask-image: radial-gradient(ellipse 85% 75% at 62% 28%, #000 10%, transparent 78%);
+    pointer-events: none;
+  }
+
+  .home-hero__inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.75rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .home-hero__copy {
+    min-width: 0;
+  }
+
+  .home-hero__title {
+    margin-top: 1.05rem;
+    font-size: clamp(2rem, 4.35vw, 3.9rem);
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+  }
+
+  .home-hero__line {
+    display: block;
+  }
+
+  .home-hero__brand {
+    color: var(--md-sys-color-primary);
+  }
+
+  .home-hero__dash {
+    color: var(--md-sys-color-outline);
+    font-weight: 500;
+  }
+
+  .home-hero__mark {
+    position: relative;
+    display: inline-block;
+    padding-inline: 0.08em;
+    background-image: linear-gradient(
+      to bottom,
+      transparent 62%,
+      var(--md-sys-color-tertiary-container) 62%,
+      var(--md-sys-color-tertiary-container) 94%,
+      transparent 94%
+    );
+    border-radius: 6px;
+  }
+
+  .home-hero__accent {
+    color: var(--md-sys-color-primary);
+  }
+
+  .home-hero__lead {
+    margin-top: 1.35rem;
+    max-width: 57ch;
+  }
+
+  .home-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  .home-hero__topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 1.5rem;
+    list-style: none;
+  }
+
+  .home-hero__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem 1rem;
+    margin: clamp(1.75rem, 3.5vw, 2.4rem) 0 0;
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+  }
+
+  .home-stat {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  .home-stat__value {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.2vw, 1.95rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    color: var(--md-sys-color-primary);
+  }
+
+  .home-stat__label {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  /* ---------- Hero visual ---------- */
+
+  .home-hero__visual {
+    min-width: 0;
+  }
+
+  .hero-stage {
+    position: relative;
+    padding: 1.25rem clamp(0rem, 2vw, 1.25rem);
+  }
+
+  .hero-stage__glow {
+    position: absolute;
+    inset: 8% 6% 10% 8%;
+    border-radius: 9999px;
+    background:
+      radial-gradient(closest-side, color-mix(in srgb, var(--md-sys-color-primary) 38%, transparent), transparent 72%);
+    filter: blur(46px);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .hero-console {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    border-radius: 28px;
+    background: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 90%, transparent);
+    box-shadow: var(--md-sys-elevation-3);
+  }
+
+  .hero-console__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 52px;
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    background: var(--md-sys-color-surface-container);
+  }
+
+  .hero-console__dots {
+    display: inline-flex;
+    gap: 0.3rem;
+    flex: none;
+  }
+
+  .hero-console__dots i {
+    width: 9px;
+    height: 9px;
+    border-radius: 9999px;
+    background: var(--md-sys-color-outline);
+    opacity: 0.55;
+  }
+
+  .hero-console__dots i:first-child {
+    background: var(--md-sys-color-error);
+    opacity: 0.9;
+  }
+
+  .hero-console__dots i:nth-child(2) {
+    background: var(--md-sys-color-tertiary);
+    opacity: 0.9;
+  }
+
+  .hero-console__dots i:nth-child(3) {
+    background: var(--md-sys-color-primary);
+    opacity: 0.9;
+  }
+
+  .hero-console__file {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--md-sys-color-on-surface-variant);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hero-console__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--md-sys-color-primary);
+    white-space: nowrap;
+  }
+
+  .hero-console__pulse {
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background: currentColor;
+  }
+
+  .hero-console__body {
+    display: flex;
+    flex-direction: column;
+    padding: 1.05rem 1rem 1.15rem;
+  }
+
+  .flow-node {
+    padding: 0.9rem 1rem 0.95rem;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-medium);
+    background: color-mix(in srgb, var(--md-sys-color-surface-container-low) 70%, transparent);
+  }
+
+  .flow-node__tag {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .flow-node__title {
+    font-family: var(--font-display);
+    font-size: clamp(0.9rem, 1.2vw, 1rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .flow-node__title span {
+    color: var(--md-sys-color-outline);
+    font-weight: 500;
+  }
+
+  .flow-node__text {
+    margin-top: 0.25rem;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.8rem;
+    line-height: 1.55;
+  }
+
+  .flow-node--active {
+    border-color: transparent;
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    box-shadow: 0 10px 26px color-mix(in srgb, var(--md-sys-color-primary) 20%, transparent);
+  }
+
+  .flow-node--active .flow-node__tag,
+  .flow-node--active .flow-node__title {
+    color: var(--md-sys-color-on-primary-container);
+  }
+
+  .flow-node--active .flow-node__tag {
+    opacity: 0.82;
+  }
+
+  .flow-node__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.65rem;
+  }
+
+  .flow-node__chips span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--md-sys-color-on-primary-container) 10%, transparent);
+    color: var(--md-sys-color-on-primary-container);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+
+  .flow-link {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 34px;
+    padding-left: 1.35rem;
+  }
+
+  .flow-link__line {
+    width: 2px;
+    height: 100%;
+    min-height: 34px;
+    border-radius: 9999px;
+    background: linear-gradient(to bottom, var(--md-sys-color-primary), color-mix(in srgb, var(--md-sys-color-primary) 25%, transparent));
+  }
+
+  .flow-link__label {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .hero-console__foot {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 42px;
+    padding: 0.55rem 1.1rem;
+    border-top: 1px solid var(--cs-code-border);
+    background: var(--cs-code-bg);
+    color: var(--cs-code-fg);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.01em;
+  }
+
+  .hero-console__prompt {
+    color: var(--cs-code-accent);
+    font-weight: 700;
+  }
+
+  .hero-note {
+    position: absolute;
+    z-index: 2;
+    display: none;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 92%, transparent);
+    box-shadow: var(--md-sys-elevation-2);
+  }
+
+  .hero-note--agents {
+    top: 0.25rem;
+    right: -0.35rem;
+    animation-delay: -1.5s;
+  }
+
+  .hero-note--sandbox {
+    bottom: 0.35rem;
+    left: -0.45rem;
+  }
+
+  .hero-note__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex: none;
+    border-radius: 12px;
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+  }
+
+  .hero-note__icon--tone {
+    background: var(--md-sys-color-tertiary-container);
+    color: var(--md-sys-color-on-tertiary-container);
+  }
+
+  .hero-note__icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .hero-note__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.08rem;
+  }
+
+  .hero-note__kicker {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .hero-note__text {
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.72rem;
+    line-height: 1.35;
+  }
+
+  /* ============================== DECODER ============================== */
+
+  .home-decode {
+    position: relative;
+  }
+
+  .decode-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .harness-card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.35rem, 2.6vw, 2rem);
+    border-radius: var(--md-sys-shape-large);
+    overflow: hidden;
+  }
+
+  .harness-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--md-sys-color-primary), transparent 82%);
+  }
+
+  .harness-card--opencode::before {
+    background: linear-gradient(90deg, var(--md-sys-color-tertiary), transparent 82%);
+  }
+
+  .harness-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .harness-card__title {
+    margin-bottom: 0.7rem;
+    font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+  }
+
+  .harness-card__text {
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.98rem;
+    line-height: 1.72;
+  }
+
+  .harness-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1.2rem;
+    list-style: none;
+  }
+
+  .harness-card__tags code {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 0.25rem 0.65rem;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 9999px;
+    background: var(--md-sys-color-surface-container-lowest);
+    color: var(--md-sys-color-on-surface-variant);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    overflow-wrap: normal;
+  }
+
+  .harness-card__link {
+    align-self: flex-start;
+    margin-top: 1.15rem;
+  }
+
+  .decode-vs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .decode-vs span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 9999px;
+    background: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-on-surface-variant);
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .home-decode__callout {
+    margin-top: 1.25rem;
+  }
+
+  /* ============================== ENTRY CARDS ============================== */
+
+  .home-entries {
+    position: relative;
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--md-sys-color-surface-container) 62%, transparent), transparent 78%);
+  }
+
+  .entries-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .entry-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    padding: clamp(1.35rem, 2.4vw, 1.85rem);
+    border-radius: var(--md-sys-shape-large);
+    color: var(--md-sys-color-on-surface);
+    text-decoration: none;
+  }
+
+  .entry-card__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .entry-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    flex: none;
+    border-radius: var(--md-sys-shape-medium);
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    transition: transform 0.3s var(--cs-ease);
+  }
+
+  .entry-card:hover .entry-card__icon {
+    transform: rotate(-5deg) scale(1.04);
+  }
+
+  .entry-card__icon svg {
+    width: 27px;
+    height: 27px;
+  }
+
+  .entry-card--secondary .entry-card__icon {
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+  }
+
+  .entry-card--tertiary .entry-card__icon {
+    background: var(--md-sys-color-tertiary-container);
+    color: var(--md-sys-color-on-tertiary-container);
+  }
+
+  .entry-card--high .entry-card__icon {
+    background: var(--md-sys-color-surface-container-highest);
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .entry-card__number {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--md-sys-color-outline);
+  }
+
+  .entry-card__eyebrow {
+    margin-bottom: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--md-sys-color-primary);
+  }
+
+  .entry-card__title {
+    margin-bottom: 0.65rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 1.75vw, 1.5rem);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .entry-card__desc {
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.94rem;
+    line-height: 1.7;
+  }
+
+  .entry-card__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: auto;
+    padding-top: 1.5rem;
+  }
+
+  .entry-card__meta {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .entry-card__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 9999px;
+    color: var(--md-sys-color-on-surface);
+    transition:
+      background-color 0.25s var(--cs-ease),
+      border-color 0.25s var(--cs-ease),
+      color 0.25s var(--cs-ease),
+      transform 0.25s var(--cs-ease);
+  }
+
+  .entry-card__arrow svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .entry-card:hover .entry-card__arrow {
+    background: var(--md-sys-color-primary);
+    border-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    transform: translateX(3px);
+  }
+
+  .home-entries__more {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.4rem;
+    margin-top: 1.35rem;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.92rem;
+  }
+
+  /* ============================== CURRICULUM ============================== */
+
+  .home-learn {
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+  }
+
+  .learn-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 4.5vw, 3.5rem);
+    align-items: start;
+  }
+
+  .learn-intro__lead {
+    margin-top: 0.9rem;
+  }
+
+  .outcomes {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    margin: 1.8rem 0 1.75rem;
+    list-style: none;
+  }
+
+  .outcome {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .outcome__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex: none;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 12px;
+    background: var(--md-sys-color-surface-container-low);
+    color: var(--md-sys-color-primary);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .outcome__title {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+  }
+
+  .outcome__text {
+    margin-top: 0.15rem;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .roadmap-wrap {
+    padding: 0.6rem clamp(0.6rem, 1.4vw, 0.9rem) 0.75rem;
+    border-radius: var(--md-sys-shape-large);
+    background: var(--md-sys-color-surface-container-low);
+  }
+
+  .roadmap-wrap__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem 1rem;
+    padding: 0.75rem 0.65rem 0.85rem;
+  }
+
+  .roadmap-wrap__meta {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .roadmap {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+  }
+
+  .roadmap li + li {
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+  }
+
+  .roadmap__item {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-height: 80px;
+    padding: 0.75rem 0.6rem;
+    border-radius: var(--md-sys-shape-medium);
+    color: var(--md-sys-color-on-surface);
+    text-decoration: none;
+    transition: background-color 0.2s var(--cs-ease);
+  }
+
+  .roadmap__item:hover {
+    background: var(--md-sys-color-surface-container-high);
+  }
+
+  .roadmap__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex: none;
+    border-radius: 14px;
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    transition:
+      background-color 0.2s var(--cs-ease),
+      color 0.2s var(--cs-ease);
+  }
+
+  .roadmap__item:hover .roadmap__num {
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+  }
+
+  .roadmap__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .roadmap__title {
+    font-family: var(--font-display);
+    font-size: clamp(0.88rem, 1.2vw, 0.98rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+  }
+
+  .roadmap__kicker {
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  .roadmap__arrow {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    color: var(--md-sys-color-on-surface-variant);
+    transition:
+      transform 0.2s var(--cs-ease),
+      color 0.2s var(--cs-ease);
+  }
+
+  .roadmap__item:hover .roadmap__arrow {
+    color: var(--md-sys-color-primary);
+    transform: translateX(3px);
+  }
+
+  /* ---------- DeepSeek panel ---------- */
+
+  .deepseek-panel {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    margin-top: clamp(2.25rem, 4.5vw, 3.5rem);
+    padding: clamp(1.4rem, 3.4vw, 2.75rem);
+    overflow: hidden;
+    border-radius: var(--md-sys-shape-large);
+    background:
+      radial-gradient(38rem 24rem at 92% 12%, color-mix(in srgb, var(--md-sys-color-tertiary-container) 55%, transparent), transparent 70%),
+      var(--md-sys-color-surface-container-high);
+  }
+
+  .deepseek-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(var(--md-sys-color-outline-variant) 1px, transparent 1px);
+    background-size: 20px 20px;
+    opacity: 0.35;
+    -webkit-mask-image: linear-gradient(100deg, transparent 25%, #000 100%);
+    mask-image: linear-gradient(100deg, transparent 25%, #000 100%);
+    pointer-events: none;
+  }
+
+  .deepseek-panel__copy,
+  .deepseek-panel__diagram {
+    position: relative;
+    z-index: 1;
+  }
+
+  .deepseek-panel__title {
+    margin-top: 0.85rem;
+    font-size: clamp(1.5rem, 2.7vw, 2.2rem);
+    line-height: 1.14;
+    letter-spacing: -0.03em;
+  }
+
+  .deepseek-panel__answer {
+    max-width: 56ch;
+    margin-top: 1rem;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 1rem;
+    line-height: 1.72;
+  }
+
+  .deepseek-panel__answer strong {
+    color: var(--md-sys-color-on-surface);
+    font-weight: 650;
+  }
+
+  .deepseek-panel__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.6rem;
+    margin-top: 1.35rem;
+  }
+
+  .deepseek-panel__diagram {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    align-self: center;
+    width: 100%;
+    max-width: 390px;
+    margin-inline: auto;
+    padding: 0.95rem;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 20px;
+    background: color-mix(in srgb, var(--md-sys-color-surface-container-lowest) 82%, transparent);
+    box-shadow: var(--md-sys-elevation-1);
+  }
+
+  .ds-node {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    padding: 0.72rem 0.9rem;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-small);
+    background: var(--md-sys-color-surface-container-low);
+  }
+
+  .ds-node__tag {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .ds-node__name {
+    font-size: 0.86rem;
+    font-weight: 650;
+    line-height: 1.45;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .ds-node--gate {
+    border-color: transparent;
+    background: var(--md-sys-color-tertiary-container);
+  }
+
+  .ds-node--gate .ds-node__tag,
+  .ds-node--gate .ds-node__name {
+    color: var(--md-sys-color-on-tertiary-container);
+  }
+
+  .ds-node--codex {
+    border-color: transparent;
+    background: var(--md-sys-color-primary-container);
+  }
+
+  .ds-node--codex .ds-node__tag,
+  .ds-node--codex .ds-node__name {
+    color: var(--md-sys-color-on-primary-container);
+  }
+
+  .ds-link {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 30px;
+    padding-left: 1.2rem;
+  }
+
+  .ds-link__line {
+    width: 2px;
+    height: 100%;
+    min-height: 30px;
+    border-radius: 9999px;
+    background: var(--md-sys-color-outline);
+  }
+
+  .ds-link__label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  /* ============================== FINAL CTA ============================== */
+
+  .home-cta {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: center;
+    padding: clamp(1.65rem, 4vw, 3.25rem);
+    overflow: hidden;
+    border-radius: var(--md-sys-shape-large);
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    box-shadow: var(--md-sys-elevation-2);
+  }
+
+  .home-cta__pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(color-mix(in srgb, var(--md-sys-color-on-primary) 30%, transparent) 1px, transparent 1.2px),
+      radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--md-sys-color-on-primary) 12%, transparent), transparent 48%);
+    background-size: 20px 20px, 100% 100%;
+    -webkit-mask-image: linear-gradient(105deg, transparent 30%, #000 100%);
+    mask-image: linear-gradient(105deg, transparent 30%, #000 100%);
+    pointer-events: none;
+  }
+
+  .home-cta__copy,
+  .home-cta__actions {
+    position: relative;
+    z-index: 1;
+  }
+
+  .home-cta__eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--md-sys-color-on-primary) 82%, transparent);
+  }
+
+  .home-cta__title {
+    max-width: 22ch;
+    margin-top: 0.7rem;
+    color: var(--md-sys-color-on-primary);
+    font-size: clamp(1.55rem, 3vw, 2.5rem);
+  }
+
+  .home-cta__text {
+    max-width: 56ch;
+    margin-top: 0.85rem;
+    color: color-mix(in srgb, var(--md-sys-color-on-primary) 86%, transparent);
+    font-size: 0.98rem;
+    line-height: 1.68;
+  }
+
+  .home-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .home-cta :global(.home-cta__primary) {
+    background: var(--md-sys-color-on-primary);
+    color: var(--md-sys-color-primary);
+    box-shadow: none;
+  }
+
+  .home-cta :global(.home-cta__primary:hover) {
+    background: color-mix(in srgb, var(--md-sys-color-on-primary) 90%, transparent);
+  }
+
+  .home-cta :global(.home-cta__ghost) {
+    border-color: color-mix(in srgb, var(--md-sys-color-on-primary) 55%, transparent);
+    color: var(--md-sys-color-on-primary);
+    background: transparent;
+  }
+
+  .home-cta :global(.home-cta__ghost:hover) {
+    background: color-mix(in srgb, var(--md-sys-color-on-primary) 12%, transparent);
+    border-color: var(--md-sys-color-on-primary);
+  }
+
+  .home-cta :global(.home-cta__primary:focus-visible),
+  .home-cta :global(.home-cta__ghost:focus-visible) {
+    outline-color: var(--md-sys-color-on-primary);
+  }
+
+  /* ============================== RESPONSIVE ============================== */
+
+  @media (min-width: 480px) {
+    .home-hero__stats {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .hero-console__body {
+      padding: 1.2rem 1.25rem 1.3rem;
+    }
+  }
+
+  @media (min-width: 720px) {
+    .entries-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .deepseek-panel {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      align-items: center;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .home-cta {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 2.5rem;
+    }
+
+    .home-cta__actions {
+      flex-direction: column;
+      align-items: stretch;
+      min-width: 250px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .home-hero__inner {
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: clamp(2rem, 4.5vw, 4.5rem);
+    }
+
+    .hero-note {
+      display: flex;
+    }
+
+    .hero-stage {
+      padding-inline: 0.75rem;
+    }
+
+    .decode-grid {
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 1.15rem;
+      align-items: stretch;
+    }
+
+    .decode-vs {
+      padding-inline: 0.1rem;
+    }
+
+    .learn-grid {
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+      gap: clamp(2.5rem, 5vw, 4.75rem);
+    }
+
+    .learn-intro {
+      position: sticky;
+      top: calc(var(--cs-header-height) + 2rem);
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .hero-note--agents {
+      right: -1.15rem;
+    }
+
+    .hero-note--sandbox {
+      left: -1.25rem;
+    }
+  }
+
+  @media (max-width: 390px) {
+    .home-hero__actions .btn {
+      width: 100%;
+    }
+  }
+</style>
