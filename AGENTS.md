@@ -58,12 +58,16 @@ Important conventions:
 
 Agents sharing this repository should be able to pick up work without relying on chat history:
 
-1. Read this file, `package.json`, and the relevant page/data files before editing.
+1. Read this file, `DEVELOPMENT_LOG.md`, `package.json`, and the relevant page/data files before editing.
 2. Check `git status` and preserve unrelated or uncommitted work. Do not replace an existing branch or pull request for convenience.
 3. Claim a task explicitly in the relevant issue or pull request when the maintainer's workflow supports it; do not silently take over another agent's assigned task.
 4. Keep changes scoped to the assigned task. Do not commit, push, publish, or deploy without authorization.
 5. Leave a handoff in the commit or pull request describing the goal, changed files, verification command and result, and any known remaining issue.
 6. If work is incomplete, record the blocker and next concrete step in the handoff rather than implying completion.
+
+## Development journal
+
+At the end of every development session, update `DEVELOPMENT_LOG.md` before finishing. Read the existing log first and add a new newest-first entry rather than rewriting history. The entry must name the agent and date, summarize completed work and changed files, list verification commands and results, record deployment commit/workflow details when applicable, and state the next concrete task or blocker. Do not claim that a check ran or that deployment succeeded unless it was actually verified.
 
 ## Current agent profile: Mistral Vibe
 
